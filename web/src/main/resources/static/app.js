@@ -32,6 +32,16 @@ let open = [];
 document.addEventListener("htmx:beforeSwap", () => { open = [...document.querySelectorAll("details[open]")].map((d) => d.id); });
 document.addEventListener("htmx:oobAfterSwap", () => open.forEach((id) => document.getElementById(id)?.setAttribute("open", "")));
 
+// The list of changes closes on Escape or a click elsewhere, like any drop-down.
+document.addEventListener("click", (e) => {
+  const list = document.getElementById("changes-list");
+  if (list?.open && !list.contains(e.target)) list.open = false;
+});
+document.addEventListener("keydown", (e) => {
+  const list = document.getElementById("changes-list");
+  if (e.key === "Escape" && list?.open) { list.open = false; list.querySelector("summary").focus(); }
+});
+
 const canvas = document.getElementById("population");
 if (canvas) {
   const d = JSON.parse(canvas.dataset.chart);

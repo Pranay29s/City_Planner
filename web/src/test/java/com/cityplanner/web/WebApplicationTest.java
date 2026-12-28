@@ -174,7 +174,7 @@ class WebApplicationTest {
 
     @Test
     void changesAreListedAndCanBeUndone() throws Exception {
-        assertThat(get("/reports/" + DONE).body()).contains("Changes you made", "Removed: Replace ambulances as they wear out", "Reason: The county pays", "$13.8 million");
+        assertThat(get("/reports/" + DONE).body()).contains("1 change to this plan", "Removed: Replace ambulances as they wear out", "Reason: The county pays", "$13.8 million");
         String change = "0123456789abcdef0123456789abcdef";
         assertThat(post("/reports/" + DONE + "/changes/" + change + "/undo", "").body()).contains("Top priorities");
         assertThat(undone).containsExactly("/reports/" + DONE + "/changes/" + change);

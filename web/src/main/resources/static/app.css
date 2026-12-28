@@ -77,9 +77,13 @@ summary { cursor: pointer; color: var(--accent-dark); font-weight: 600; padding:
 .answer:empty + .status:empty::after { content: "Working on it…"; color: var(--muted); }
 .status { color: var(--muted); }
 .hint { font-size: .85rem; color: var(--muted); margin: .5rem 0; }
-.report main > .changes { margin-top: 1.5rem; background: var(--wash); border-radius: 6px; padding: 1rem 1.2rem; }
-.report main > .changes.none { display: none; }
-.changes h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+.changes details { position: relative; margin-top: .8rem; }
+.changes summary { display: inline-flex; align-items: center; gap: .5rem; list-style: none; border: 1px solid var(--band-line); border-radius: 6px; padding: .3rem .8rem; font-size: .95rem; }
+.changes summary::-webkit-details-marker { display: none; }
+.changes summary::after { content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }
+.changes [open] > summary::after { transform: translateY(25%) rotate(225deg); }
+.changes summary:hover { border-color: var(--accent-dark); }
+.panel { position: absolute; z-index: 1; top: calc(100% + .4rem); left: 0; width: min(34rem, 100%); max-height: 24rem; overflow-y: auto; background: #fff; border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 20px rgb(22 48 43 / .15); padding: .6rem 1rem; }
 .changes ul { list-style: none; margin: 0; padding: 0; }
 .changes li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--rule); }
 .changes li strong, .changes li div span { display: block; }

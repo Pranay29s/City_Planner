@@ -11,9 +11,10 @@
   <p class="note" th:if="${r.demo}">Demo mode: no Claude API key is set, so the wording comes from templates. The figures are calculated the same way.</p>
   <p class="note" th:if="${!r.demo and !r.templateSections.isEmpty()}" th:text="|Claude was not available for some sections (${#strings.listJoin(r.templateSections, ', ')}), so they use standard wording.|"></p>
 
-  <section id="changes" class="changes" th:classappend="${#lists.isEmpty(r.changes)} ? 'none'" aria-labelledby="changes-title">
-    <th:block th:unless="${#lists.isEmpty(r.changes)}">
-      <h2 id="changes-title">Changes you made</h2>
+  <div id="changes" class="changes">
+    <details id="changes-list" th:unless="${#lists.isEmpty(r.changes)}">
+      <summary th:text="${#lists.size(r.changes)} + (${#lists.size(r.changes)} == 1 ? ' change' : ' changes') + ' to this plan'"></summary>
+      <div class="panel">
       <p>The township's cost was <span th:text="${@format.money(r.originalTotals.townshipCost)}"></span> and is now <strong th:text="${@format.money(r.plan.totals.townshipCost)}"></strong>. The amount without funding was <span th:text="${@format.money(r.originalTotals.gap)}"></span> and is now <strong th:text="${@format.money(r.plan.totals.gap)}"></strong>.</p>
       <ul>
         <li th:each="c : ${r.changes}">
@@ -23,8 +24,9 @@
           </form>
         </li>
       </ul>
-    </th:block>
-  </section>
+      </div>
+    </details>
+  </div>
 
   <section id="priorities" aria-labelledby="first">
     <h2 id="first">Top priorities</h2>

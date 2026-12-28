@@ -36,7 +36,7 @@ Python code calculates every figure. Claude explains the figures and answers que
 
 ### Changing the plan in the chat
 
-Tell the chatbot when something in the plan is wrong, for example "Replacing ambulances is not the township's responsibility." It can remove or restore projects, correct their cost, township share or earliest year, and correct the yearly budget. The page then recalculates the ranking, schedule and costs, and rewrites the affected text. Each change is listed with an Undo button. Questions such as "What if we dropped the fire engine?" change nothing. The original report is kept, and changes apply only to that report. The chatbot cannot add projects.
+Tell the chatbot when something in the plan is wrong, for example "Replacing ambulances is not the township's responsibility." It can remove or restore projects, correct their cost, township share or earliest year, and correct the yearly budget. The page then recalculates the ranking, schedule and costs, and rewrites the affected text. A small button under the summary opens the list of changes, each with an Undo button. Questions such as "What if we dropped the fire engine?" change nothing. The original report is kept, and changes apply only to that report. The chatbot cannot add projects.
 
 The website uses only these addresses on the agent service, and it holds no calculations or prompts. A Next.js website could replace it without changes to the agent service.
 
