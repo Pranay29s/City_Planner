@@ -1,0 +1,721 @@
+place_id,month,metric,value,unit,source,is_synthetic
+chester-township-pa,2016-01-01,water_demand,8.57,million gallons,Invented sample data,True
+chester-township-pa,2016-01-01,sewer_flow,12.53,million gallons,Invented sample data,True
+chester-township-pa,2016-01-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2016-01-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-01-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2016-01-01,police_calls,236.0,calls,Invented sample data,True
+chester-township-pa,2016-02-01,water_demand,8.72,million gallons,Invented sample data,True
+chester-township-pa,2016-02-01,sewer_flow,11.56,million gallons,Invented sample data,True
+chester-township-pa,2016-02-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-02-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-02-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2016-02-01,police_calls,189.0,calls,Invented sample data,True
+chester-township-pa,2016-03-01,water_demand,9.45,million gallons,Invented sample data,True
+chester-township-pa,2016-03-01,sewer_flow,10.27,million gallons,Invented sample data,True
+chester-township-pa,2016-03-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-03-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2016-03-01,police_calls,220.0,calls,Invented sample data,True
+chester-township-pa,2016-04-01,water_demand,9.65,million gallons,Invented sample data,True
+chester-township-pa,2016-04-01,sewer_flow,11.3,million gallons,Invented sample data,True
+chester-township-pa,2016-04-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2016-04-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-04-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2016-04-01,police_calls,207.0,calls,Invented sample data,True
+chester-township-pa,2016-05-01,water_demand,9.88,million gallons,Invented sample data,True
+chester-township-pa,2016-05-01,sewer_flow,12.56,million gallons,Invented sample data,True
+chester-township-pa,2016-05-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2016-05-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-05-01,ambulance_calls,37.0,calls,Invented sample data,True
+chester-township-pa,2016-05-01,police_calls,211.0,calls,Invented sample data,True
+chester-township-pa,2016-06-01,water_demand,10.16,million gallons,Invented sample data,True
+chester-township-pa,2016-06-01,sewer_flow,11.39,million gallons,Invented sample data,True
+chester-township-pa,2016-06-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2016-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-06-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2016-06-01,police_calls,207.0,calls,Invented sample data,True
+chester-township-pa,2016-07-01,water_demand,10.31,million gallons,Invented sample data,True
+chester-township-pa,2016-07-01,sewer_flow,11.3,million gallons,Invented sample data,True
+chester-township-pa,2016-07-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-07-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2016-07-01,police_calls,221.0,calls,Invented sample data,True
+chester-township-pa,2016-08-01,water_demand,10.27,million gallons,Invented sample data,True
+chester-township-pa,2016-08-01,sewer_flow,11.69,million gallons,Invented sample data,True
+chester-township-pa,2016-08-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-08-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2016-08-01,police_calls,212.0,calls,Invented sample data,True
+chester-township-pa,2016-09-01,water_demand,9.65,million gallons,Invented sample data,True
+chester-township-pa,2016-09-01,sewer_flow,11.77,million gallons,Invented sample data,True
+chester-township-pa,2016-09-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-09-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2016-09-01,police_calls,213.0,calls,Invented sample data,True
+chester-township-pa,2016-10-01,water_demand,9.64,million gallons,Invented sample data,True
+chester-township-pa,2016-10-01,sewer_flow,11.76,million gallons,Invented sample data,True
+chester-township-pa,2016-10-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2016-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-10-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2016-10-01,police_calls,201.0,calls,Invented sample data,True
+chester-township-pa,2016-11-01,water_demand,8.93,million gallons,Invented sample data,True
+chester-township-pa,2016-11-01,sewer_flow,10.8,million gallons,Invented sample data,True
+chester-township-pa,2016-11-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2016-11-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2016-11-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2016-11-01,police_calls,202.0,calls,Invented sample data,True
+chester-township-pa,2016-12-01,water_demand,8.73,million gallons,Invented sample data,True
+chester-township-pa,2016-12-01,sewer_flow,12.05,million gallons,Invented sample data,True
+chester-township-pa,2016-12-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2016-12-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2016-12-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2016-12-01,police_calls,206.0,calls,Invented sample data,True
+chester-township-pa,2017-01-01,water_demand,8.6,million gallons,Invented sample data,True
+chester-township-pa,2017-01-01,sewer_flow,11.62,million gallons,Invented sample data,True
+chester-township-pa,2017-01-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-01-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-01-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2017-01-01,police_calls,207.0,calls,Invented sample data,True
+chester-township-pa,2017-02-01,water_demand,8.79,million gallons,Invented sample data,True
+chester-township-pa,2017-02-01,sewer_flow,11.58,million gallons,Invented sample data,True
+chester-township-pa,2017-02-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-02-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-02-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2017-02-01,police_calls,197.0,calls,Invented sample data,True
+chester-township-pa,2017-03-01,water_demand,9.19,million gallons,Invented sample data,True
+chester-township-pa,2017-03-01,sewer_flow,13.16,million gallons,Invented sample data,True
+chester-township-pa,2017-03-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-03-01,ambulance_calls,37.0,calls,Invented sample data,True
+chester-township-pa,2017-03-01,police_calls,189.0,calls,Invented sample data,True
+chester-township-pa,2017-04-01,water_demand,9.43,million gallons,Invented sample data,True
+chester-township-pa,2017-04-01,sewer_flow,11.28,million gallons,Invented sample data,True
+chester-township-pa,2017-04-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-04-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-04-01,ambulance_calls,46.0,calls,Invented sample data,True
+chester-township-pa,2017-04-01,police_calls,215.0,calls,Invented sample data,True
+chester-township-pa,2017-05-01,water_demand,10.08,million gallons,Invented sample data,True
+chester-township-pa,2017-05-01,sewer_flow,11.58,million gallons,Invented sample data,True
+chester-township-pa,2017-05-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-05-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-05-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2017-05-01,police_calls,213.0,calls,Invented sample data,True
+chester-township-pa,2017-06-01,water_demand,10.27,million gallons,Invented sample data,True
+chester-township-pa,2017-06-01,sewer_flow,12.15,million gallons,Invented sample data,True
+chester-township-pa,2017-06-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-06-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-06-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2017-06-01,police_calls,218.0,calls,Invented sample data,True
+chester-township-pa,2017-07-01,water_demand,10.63,million gallons,Invented sample data,True
+chester-township-pa,2017-07-01,sewer_flow,12.46,million gallons,Invented sample data,True
+chester-township-pa,2017-07-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-07-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2017-07-01,police_calls,200.0,calls,Invented sample data,True
+chester-township-pa,2017-08-01,water_demand,10.34,million gallons,Invented sample data,True
+chester-township-pa,2017-08-01,sewer_flow,11.82,million gallons,Invented sample data,True
+chester-township-pa,2017-08-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-08-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2017-08-01,police_calls,212.0,calls,Invented sample data,True
+chester-township-pa,2017-09-01,water_demand,10.16,million gallons,Invented sample data,True
+chester-township-pa,2017-09-01,sewer_flow,12.13,million gallons,Invented sample data,True
+chester-township-pa,2017-09-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-09-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2017-09-01,police_calls,231.0,calls,Invented sample data,True
+chester-township-pa,2017-10-01,water_demand,9.67,million gallons,Invented sample data,True
+chester-township-pa,2017-10-01,sewer_flow,12.11,million gallons,Invented sample data,True
+chester-township-pa,2017-10-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-10-01,ambulance_calls,38.0,calls,Invented sample data,True
+chester-township-pa,2017-10-01,police_calls,194.0,calls,Invented sample data,True
+chester-township-pa,2017-11-01,water_demand,9.19,million gallons,Invented sample data,True
+chester-township-pa,2017-11-01,sewer_flow,11.35,million gallons,Invented sample data,True
+chester-township-pa,2017-11-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-11-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-11-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2017-11-01,police_calls,217.0,calls,Invented sample data,True
+chester-township-pa,2017-12-01,water_demand,8.88,million gallons,Invented sample data,True
+chester-township-pa,2017-12-01,sewer_flow,11.86,million gallons,Invented sample data,True
+chester-township-pa,2017-12-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2017-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2017-12-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2017-12-01,police_calls,219.0,calls,Invented sample data,True
+chester-township-pa,2018-01-01,water_demand,8.79,million gallons,Invented sample data,True
+chester-township-pa,2018-01-01,sewer_flow,12.45,million gallons,Invented sample data,True
+chester-township-pa,2018-01-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-01-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-01-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2018-01-01,police_calls,203.0,calls,Invented sample data,True
+chester-township-pa,2018-02-01,water_demand,8.86,million gallons,Invented sample data,True
+chester-township-pa,2018-02-01,sewer_flow,12.55,million gallons,Invented sample data,True
+chester-township-pa,2018-02-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2018-02-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-02-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2018-02-01,police_calls,242.0,calls,Invented sample data,True
+chester-township-pa,2018-03-01,water_demand,9.18,million gallons,Invented sample data,True
+chester-township-pa,2018-03-01,sewer_flow,12.89,million gallons,Invented sample data,True
+chester-township-pa,2018-03-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-03-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-03-01,ambulance_calls,38.0,calls,Invented sample data,True
+chester-township-pa,2018-03-01,police_calls,209.0,calls,Invented sample data,True
+chester-township-pa,2018-04-01,water_demand,9.44,million gallons,Invented sample data,True
+chester-township-pa,2018-04-01,sewer_flow,11.23,million gallons,Invented sample data,True
+chester-township-pa,2018-04-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-04-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-04-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2018-04-01,police_calls,206.0,calls,Invented sample data,True
+chester-township-pa,2018-05-01,water_demand,10.4,million gallons,Invented sample data,True
+chester-township-pa,2018-05-01,sewer_flow,11.59,million gallons,Invented sample data,True
+chester-township-pa,2018-05-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-05-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-05-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2018-05-01,police_calls,225.0,calls,Invented sample data,True
+chester-township-pa,2018-06-01,water_demand,10.68,million gallons,Invented sample data,True
+chester-township-pa,2018-06-01,sewer_flow,11.96,million gallons,Invented sample data,True
+chester-township-pa,2018-06-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-06-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2018-06-01,police_calls,224.0,calls,Invented sample data,True
+chester-township-pa,2018-07-01,water_demand,10.54,million gallons,Invented sample data,True
+chester-township-pa,2018-07-01,sewer_flow,11.09,million gallons,Invented sample data,True
+chester-township-pa,2018-07-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-07-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2018-07-01,police_calls,217.0,calls,Invented sample data,True
+chester-township-pa,2018-08-01,water_demand,10.84,million gallons,Invented sample data,True
+chester-township-pa,2018-08-01,sewer_flow,11.89,million gallons,Invented sample data,True
+chester-township-pa,2018-08-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-08-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-08-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2018-08-01,police_calls,200.0,calls,Invented sample data,True
+chester-township-pa,2018-09-01,water_demand,10.06,million gallons,Invented sample data,True
+chester-township-pa,2018-09-01,sewer_flow,11.03,million gallons,Invented sample data,True
+chester-township-pa,2018-09-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-09-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-09-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2018-09-01,police_calls,217.0,calls,Invented sample data,True
+chester-township-pa,2018-10-01,water_demand,9.65,million gallons,Invented sample data,True
+chester-township-pa,2018-10-01,sewer_flow,12.1,million gallons,Invented sample data,True
+chester-township-pa,2018-10-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-10-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2018-10-01,police_calls,186.0,calls,Invented sample data,True
+chester-township-pa,2018-11-01,water_demand,8.97,million gallons,Invented sample data,True
+chester-township-pa,2018-11-01,sewer_flow,11.93,million gallons,Invented sample data,True
+chester-township-pa,2018-11-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-11-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2018-11-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2018-11-01,police_calls,206.0,calls,Invented sample data,True
+chester-township-pa,2018-12-01,water_demand,8.84,million gallons,Invented sample data,True
+chester-township-pa,2018-12-01,sewer_flow,11.68,million gallons,Invented sample data,True
+chester-township-pa,2018-12-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-12-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2018-12-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2018-12-01,police_calls,217.0,calls,Invented sample data,True
+chester-township-pa,2019-01-01,water_demand,8.47,million gallons,Invented sample data,True
+chester-township-pa,2019-01-01,sewer_flow,11.38,million gallons,Invented sample data,True
+chester-township-pa,2019-01-01,breaks_1965_1975_mains,5.0,breaks,Invented sample data,True
+chester-township-pa,2019-01-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-01-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2019-01-01,police_calls,202.0,calls,Invented sample data,True
+chester-township-pa,2019-02-01,water_demand,8.81,million gallons,Invented sample data,True
+chester-township-pa,2019-02-01,sewer_flow,11.98,million gallons,Invented sample data,True
+chester-township-pa,2019-02-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2019-02-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-02-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2019-02-01,police_calls,224.0,calls,Invented sample data,True
+chester-township-pa,2019-03-01,water_demand,8.87,million gallons,Invented sample data,True
+chester-township-pa,2019-03-01,sewer_flow,10.34,million gallons,Invented sample data,True
+chester-township-pa,2019-03-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-03-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2019-03-01,police_calls,204.0,calls,Invented sample data,True
+chester-township-pa,2019-04-01,water_demand,9.61,million gallons,Invented sample data,True
+chester-township-pa,2019-04-01,sewer_flow,11.42,million gallons,Invented sample data,True
+chester-township-pa,2019-04-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2019-04-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-04-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2019-04-01,police_calls,208.0,calls,Invented sample data,True
+chester-township-pa,2019-05-01,water_demand,10.23,million gallons,Invented sample data,True
+chester-township-pa,2019-05-01,sewer_flow,11.01,million gallons,Invented sample data,True
+chester-township-pa,2019-05-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2019-05-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-05-01,ambulance_calls,37.0,calls,Invented sample data,True
+chester-township-pa,2019-05-01,police_calls,214.0,calls,Invented sample data,True
+chester-township-pa,2019-06-01,water_demand,10.61,million gallons,Invented sample data,True
+chester-township-pa,2019-06-01,sewer_flow,13.07,million gallons,Invented sample data,True
+chester-township-pa,2019-06-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2019-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-06-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2019-06-01,police_calls,213.0,calls,Invented sample data,True
+chester-township-pa,2019-07-01,water_demand,10.4,million gallons,Invented sample data,True
+chester-township-pa,2019-07-01,sewer_flow,11.58,million gallons,Invented sample data,True
+chester-township-pa,2019-07-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2019-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-07-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2019-07-01,police_calls,208.0,calls,Invented sample data,True
+chester-township-pa,2019-08-01,water_demand,10.86,million gallons,Invented sample data,True
+chester-township-pa,2019-08-01,sewer_flow,11.64,million gallons,Invented sample data,True
+chester-township-pa,2019-08-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-08-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2019-08-01,police_calls,206.0,calls,Invented sample data,True
+chester-township-pa,2019-09-01,water_demand,10.21,million gallons,Invented sample data,True
+chester-township-pa,2019-09-01,sewer_flow,10.73,million gallons,Invented sample data,True
+chester-township-pa,2019-09-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2019-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-09-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2019-09-01,police_calls,212.0,calls,Invented sample data,True
+chester-township-pa,2019-10-01,water_demand,10.05,million gallons,Invented sample data,True
+chester-township-pa,2019-10-01,sewer_flow,11.67,million gallons,Invented sample data,True
+chester-township-pa,2019-10-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2019-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-10-01,ambulance_calls,36.0,calls,Invented sample data,True
+chester-township-pa,2019-10-01,police_calls,206.0,calls,Invented sample data,True
+chester-township-pa,2019-11-01,water_demand,9.4,million gallons,Invented sample data,True
+chester-township-pa,2019-11-01,sewer_flow,12.59,million gallons,Invented sample data,True
+chester-township-pa,2019-11-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2019-11-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-11-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2019-11-01,police_calls,206.0,calls,Invented sample data,True
+chester-township-pa,2019-12-01,water_demand,9.14,million gallons,Invented sample data,True
+chester-township-pa,2019-12-01,sewer_flow,11.23,million gallons,Invented sample data,True
+chester-township-pa,2019-12-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2019-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2019-12-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2019-12-01,police_calls,227.0,calls,Invented sample data,True
+chester-township-pa,2020-01-01,water_demand,8.52,million gallons,Invented sample data,True
+chester-township-pa,2020-01-01,sewer_flow,12.21,million gallons,Invented sample data,True
+chester-township-pa,2020-01-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2020-01-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-01-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2020-01-01,police_calls,200.0,calls,Invented sample data,True
+chester-township-pa,2020-02-01,water_demand,8.67,million gallons,Invented sample data,True
+chester-township-pa,2020-02-01,sewer_flow,12.31,million gallons,Invented sample data,True
+chester-township-pa,2020-02-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2020-02-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2020-02-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2020-02-01,police_calls,217.0,calls,Invented sample data,True
+chester-township-pa,2020-03-01,water_demand,9.23,million gallons,Invented sample data,True
+chester-township-pa,2020-03-01,sewer_flow,11.75,million gallons,Invented sample data,True
+chester-township-pa,2020-03-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2020-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-03-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2020-03-01,police_calls,240.0,calls,Invented sample data,True
+chester-township-pa,2020-04-01,water_demand,9.75,million gallons,Invented sample data,True
+chester-township-pa,2020-04-01,sewer_flow,11.86,million gallons,Invented sample data,True
+chester-township-pa,2020-04-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2020-04-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-04-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2020-04-01,police_calls,221.0,calls,Invented sample data,True
+chester-township-pa,2020-05-01,water_demand,10.13,million gallons,Invented sample data,True
+chester-township-pa,2020-05-01,sewer_flow,12.89,million gallons,Invented sample data,True
+chester-township-pa,2020-05-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2020-05-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2020-05-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2020-05-01,police_calls,228.0,calls,Invented sample data,True
+chester-township-pa,2020-06-01,water_demand,10.58,million gallons,Invented sample data,True
+chester-township-pa,2020-06-01,sewer_flow,11.87,million gallons,Invented sample data,True
+chester-township-pa,2020-06-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-06-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2020-06-01,police_calls,203.0,calls,Invented sample data,True
+chester-township-pa,2020-07-01,water_demand,10.91,million gallons,Invented sample data,True
+chester-township-pa,2020-07-01,sewer_flow,11.81,million gallons,Invented sample data,True
+chester-township-pa,2020-07-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2020-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-07-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2020-07-01,police_calls,199.0,calls,Invented sample data,True
+chester-township-pa,2020-08-01,water_demand,10.35,million gallons,Invented sample data,True
+chester-township-pa,2020-08-01,sewer_flow,11.5,million gallons,Invented sample data,True
+chester-township-pa,2020-08-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-08-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2020-08-01,police_calls,203.0,calls,Invented sample data,True
+chester-township-pa,2020-09-01,water_demand,10.45,million gallons,Invented sample data,True
+chester-township-pa,2020-09-01,sewer_flow,11.36,million gallons,Invented sample data,True
+chester-township-pa,2020-09-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2020-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-09-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2020-09-01,police_calls,207.0,calls,Invented sample data,True
+chester-township-pa,2020-10-01,water_demand,9.62,million gallons,Invented sample data,True
+chester-township-pa,2020-10-01,sewer_flow,12.06,million gallons,Invented sample data,True
+chester-township-pa,2020-10-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-10-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2020-10-01,police_calls,207.0,calls,Invented sample data,True
+chester-township-pa,2020-11-01,water_demand,9.43,million gallons,Invented sample data,True
+chester-township-pa,2020-11-01,sewer_flow,11.6,million gallons,Invented sample data,True
+chester-township-pa,2020-11-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-11-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-11-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2020-11-01,police_calls,221.0,calls,Invented sample data,True
+chester-township-pa,2020-12-01,water_demand,8.59,million gallons,Invented sample data,True
+chester-township-pa,2020-12-01,sewer_flow,12.91,million gallons,Invented sample data,True
+chester-township-pa,2020-12-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2020-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2020-12-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2020-12-01,police_calls,195.0,calls,Invented sample data,True
+chester-township-pa,2021-01-01,water_demand,8.81,million gallons,Invented sample data,True
+chester-township-pa,2021-01-01,sewer_flow,11.66,million gallons,Invented sample data,True
+chester-township-pa,2021-01-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2021-01-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-01-01,ambulance_calls,61.0,calls,Invented sample data,True
+chester-township-pa,2021-01-01,police_calls,218.0,calls,Invented sample data,True
+chester-township-pa,2021-02-01,water_demand,8.67,million gallons,Invented sample data,True
+chester-township-pa,2021-02-01,sewer_flow,11.03,million gallons,Invented sample data,True
+chester-township-pa,2021-02-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2021-02-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-02-01,ambulance_calls,60.0,calls,Invented sample data,True
+chester-township-pa,2021-02-01,police_calls,198.0,calls,Invented sample data,True
+chester-township-pa,2021-03-01,water_demand,8.9,million gallons,Invented sample data,True
+chester-township-pa,2021-03-01,sewer_flow,12.08,million gallons,Invented sample data,True
+chester-township-pa,2021-03-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2021-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-03-01,ambulance_calls,62.0,calls,Invented sample data,True
+chester-township-pa,2021-03-01,police_calls,224.0,calls,Invented sample data,True
+chester-township-pa,2021-04-01,water_demand,9.27,million gallons,Invented sample data,True
+chester-township-pa,2021-04-01,sewer_flow,11.12,million gallons,Invented sample data,True
+chester-township-pa,2021-04-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-04-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-04-01,ambulance_calls,65.0,calls,Invented sample data,True
+chester-township-pa,2021-04-01,police_calls,210.0,calls,Invented sample data,True
+chester-township-pa,2021-05-01,water_demand,10.24,million gallons,Invented sample data,True
+chester-township-pa,2021-05-01,sewer_flow,12.42,million gallons,Invented sample data,True
+chester-township-pa,2021-05-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-05-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-05-01,ambulance_calls,65.0,calls,Invented sample data,True
+chester-township-pa,2021-05-01,police_calls,242.0,calls,Invented sample data,True
+chester-township-pa,2021-06-01,water_demand,10.28,million gallons,Invented sample data,True
+chester-township-pa,2021-06-01,sewer_flow,11.47,million gallons,Invented sample data,True
+chester-township-pa,2021-06-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-06-01,ambulance_calls,63.0,calls,Invented sample data,True
+chester-township-pa,2021-06-01,police_calls,215.0,calls,Invented sample data,True
+chester-township-pa,2021-07-01,water_demand,10.59,million gallons,Invented sample data,True
+chester-township-pa,2021-07-01,sewer_flow,12.36,million gallons,Invented sample data,True
+chester-township-pa,2021-07-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-07-01,ambulance_calls,65.0,calls,Invented sample data,True
+chester-township-pa,2021-07-01,police_calls,199.0,calls,Invented sample data,True
+chester-township-pa,2021-08-01,water_demand,10.47,million gallons,Invented sample data,True
+chester-township-pa,2021-08-01,sewer_flow,11.16,million gallons,Invented sample data,True
+chester-township-pa,2021-08-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-08-01,ambulance_calls,64.0,calls,Invented sample data,True
+chester-township-pa,2021-08-01,police_calls,237.0,calls,Invented sample data,True
+chester-township-pa,2021-09-01,water_demand,10.14,million gallons,Invented sample data,True
+chester-township-pa,2021-09-01,sewer_flow,12.5,million gallons,Invented sample data,True
+chester-township-pa,2021-09-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-09-01,ambulance_calls,59.0,calls,Invented sample data,True
+chester-township-pa,2021-09-01,police_calls,203.0,calls,Invented sample data,True
+chester-township-pa,2021-10-01,water_demand,9.85,million gallons,Invented sample data,True
+chester-township-pa,2021-10-01,sewer_flow,11.7,million gallons,Invented sample data,True
+chester-township-pa,2021-10-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2021-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-10-01,ambulance_calls,65.0,calls,Invented sample data,True
+chester-township-pa,2021-10-01,police_calls,221.0,calls,Invented sample data,True
+chester-township-pa,2021-11-01,water_demand,9.24,million gallons,Invented sample data,True
+chester-township-pa,2021-11-01,sewer_flow,12.56,million gallons,Invented sample data,True
+chester-township-pa,2021-11-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2021-11-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2021-11-01,ambulance_calls,64.0,calls,Invented sample data,True
+chester-township-pa,2021-11-01,police_calls,230.0,calls,Invented sample data,True
+chester-township-pa,2021-12-01,water_demand,8.74,million gallons,Invented sample data,True
+chester-township-pa,2021-12-01,sewer_flow,12.19,million gallons,Invented sample data,True
+chester-township-pa,2021-12-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2021-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2021-12-01,ambulance_calls,63.0,calls,Invented sample data,True
+chester-township-pa,2021-12-01,police_calls,223.0,calls,Invented sample data,True
+chester-township-pa,2022-01-01,water_demand,8.68,million gallons,Invented sample data,True
+chester-township-pa,2022-01-01,sewer_flow,10.73,million gallons,Invented sample data,True
+chester-township-pa,2022-01-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-01-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-01-01,ambulance_calls,48.0,calls,Invented sample data,True
+chester-township-pa,2022-01-01,police_calls,207.0,calls,Invented sample data,True
+chester-township-pa,2022-02-01,water_demand,8.87,million gallons,Invented sample data,True
+chester-township-pa,2022-02-01,sewer_flow,11.5,million gallons,Invented sample data,True
+chester-township-pa,2022-02-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2022-02-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2022-02-01,ambulance_calls,36.0,calls,Invented sample data,True
+chester-township-pa,2022-02-01,police_calls,222.0,calls,Invented sample data,True
+chester-township-pa,2022-03-01,water_demand,9.16,million gallons,Invented sample data,True
+chester-township-pa,2022-03-01,sewer_flow,12.51,million gallons,Invented sample data,True
+chester-township-pa,2022-03-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2022-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-03-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2022-03-01,police_calls,225.0,calls,Invented sample data,True
+chester-township-pa,2022-04-01,water_demand,10.08,million gallons,Invented sample data,True
+chester-township-pa,2022-04-01,sewer_flow,12.06,million gallons,Invented sample data,True
+chester-township-pa,2022-04-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2022-04-01,breaks_other_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2022-04-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2022-04-01,police_calls,220.0,calls,Invented sample data,True
+chester-township-pa,2022-05-01,water_demand,9.98,million gallons,Invented sample data,True
+chester-township-pa,2022-05-01,sewer_flow,12.38,million gallons,Invented sample data,True
+chester-township-pa,2022-05-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2022-05-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-05-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2022-05-01,police_calls,205.0,calls,Invented sample data,True
+chester-township-pa,2022-06-01,water_demand,10.44,million gallons,Invented sample data,True
+chester-township-pa,2022-06-01,sewer_flow,11.5,million gallons,Invented sample data,True
+chester-township-pa,2022-06-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2022-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-06-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2022-06-01,police_calls,200.0,calls,Invented sample data,True
+chester-township-pa,2022-07-01,water_demand,10.64,million gallons,Invented sample data,True
+chester-township-pa,2022-07-01,sewer_flow,11.69,million gallons,Invented sample data,True
+chester-township-pa,2022-07-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2022-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-07-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2022-07-01,police_calls,221.0,calls,Invented sample data,True
+chester-township-pa,2022-08-01,water_demand,10.61,million gallons,Invented sample data,True
+chester-township-pa,2022-08-01,sewer_flow,12.65,million gallons,Invented sample data,True
+chester-township-pa,2022-08-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-08-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2022-08-01,police_calls,217.0,calls,Invented sample data,True
+chester-township-pa,2022-09-01,water_demand,10.41,million gallons,Invented sample data,True
+chester-township-pa,2022-09-01,sewer_flow,10.99,million gallons,Invented sample data,True
+chester-township-pa,2022-09-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2022-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-09-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2022-09-01,police_calls,210.0,calls,Invented sample data,True
+chester-township-pa,2022-10-01,water_demand,9.69,million gallons,Invented sample data,True
+chester-township-pa,2022-10-01,sewer_flow,11.46,million gallons,Invented sample data,True
+chester-township-pa,2022-10-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-10-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2022-10-01,police_calls,218.0,calls,Invented sample data,True
+chester-township-pa,2022-11-01,water_demand,9.27,million gallons,Invented sample data,True
+chester-township-pa,2022-11-01,sewer_flow,11.31,million gallons,Invented sample data,True
+chester-township-pa,2022-11-01,breaks_1965_1975_mains,4.0,breaks,Invented sample data,True
+chester-township-pa,2022-11-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2022-11-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2022-11-01,police_calls,209.0,calls,Invented sample data,True
+chester-township-pa,2022-12-01,water_demand,9.1,million gallons,Invented sample data,True
+chester-township-pa,2022-12-01,sewer_flow,11.85,million gallons,Invented sample data,True
+chester-township-pa,2022-12-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2022-12-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2022-12-01,police_calls,223.0,calls,Invented sample data,True
+chester-township-pa,2023-01-01,water_demand,8.92,million gallons,Invented sample data,True
+chester-township-pa,2023-01-01,sewer_flow,12.0,million gallons,Invented sample data,True
+chester-township-pa,2023-01-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2023-01-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2023-01-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2023-01-01,police_calls,229.0,calls,Invented sample data,True
+chester-township-pa,2023-02-01,water_demand,8.92,million gallons,Invented sample data,True
+chester-township-pa,2023-02-01,sewer_flow,10.99,million gallons,Invented sample data,True
+chester-township-pa,2023-02-01,breaks_1965_1975_mains,5.0,breaks,Invented sample data,True
+chester-township-pa,2023-02-01,breaks_other_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2023-02-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2023-02-01,police_calls,205.0,calls,Invented sample data,True
+chester-township-pa,2023-03-01,water_demand,9.14,million gallons,Invented sample data,True
+chester-township-pa,2023-03-01,sewer_flow,12.72,million gallons,Invented sample data,True
+chester-township-pa,2023-03-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2023-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-03-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2023-03-01,police_calls,208.0,calls,Invented sample data,True
+chester-township-pa,2023-04-01,water_demand,9.61,million gallons,Invented sample data,True
+chester-township-pa,2023-04-01,sewer_flow,11.92,million gallons,Invented sample data,True
+chester-township-pa,2023-04-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2023-04-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2023-04-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2023-04-01,police_calls,206.0,calls,Invented sample data,True
+chester-township-pa,2023-05-01,water_demand,10.29,million gallons,Invented sample data,True
+chester-township-pa,2023-05-01,sewer_flow,11.9,million gallons,Invented sample data,True
+chester-township-pa,2023-05-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2023-05-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2023-05-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2023-05-01,police_calls,211.0,calls,Invented sample data,True
+chester-township-pa,2023-06-01,water_demand,10.48,million gallons,Invented sample data,True
+chester-township-pa,2023-06-01,sewer_flow,12.95,million gallons,Invented sample data,True
+chester-township-pa,2023-06-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-06-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2023-06-01,police_calls,216.0,calls,Invented sample data,True
+chester-township-pa,2023-07-01,water_demand,10.34,million gallons,Invented sample data,True
+chester-township-pa,2023-07-01,sewer_flow,11.98,million gallons,Invented sample data,True
+chester-township-pa,2023-07-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2023-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-07-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2023-07-01,police_calls,216.0,calls,Invented sample data,True
+chester-township-pa,2023-08-01,water_demand,10.62,million gallons,Invented sample data,True
+chester-township-pa,2023-08-01,sewer_flow,12.58,million gallons,Invented sample data,True
+chester-township-pa,2023-08-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2023-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-08-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2023-08-01,police_calls,232.0,calls,Invented sample data,True
+chester-township-pa,2023-09-01,water_demand,9.93,million gallons,Invented sample data,True
+chester-township-pa,2023-09-01,sewer_flow,12.67,million gallons,Invented sample data,True
+chester-township-pa,2023-09-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-09-01,ambulance_calls,42.0,calls,Invented sample data,True
+chester-township-pa,2023-09-01,police_calls,204.0,calls,Invented sample data,True
+chester-township-pa,2023-10-01,water_demand,9.78,million gallons,Invented sample data,True
+chester-township-pa,2023-10-01,sewer_flow,11.85,million gallons,Invented sample data,True
+chester-township-pa,2023-10-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2023-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-10-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2023-10-01,police_calls,209.0,calls,Invented sample data,True
+chester-township-pa,2023-11-01,water_demand,9.1,million gallons,Invented sample data,True
+chester-township-pa,2023-11-01,sewer_flow,11.79,million gallons,Invented sample data,True
+chester-township-pa,2023-11-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-11-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-11-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2023-11-01,police_calls,219.0,calls,Invented sample data,True
+chester-township-pa,2023-12-01,water_demand,8.74,million gallons,Invented sample data,True
+chester-township-pa,2023-12-01,sewer_flow,12.05,million gallons,Invented sample data,True
+chester-township-pa,2023-12-01,breaks_1965_1975_mains,4.0,breaks,Invented sample data,True
+chester-township-pa,2023-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2023-12-01,ambulance_calls,46.0,calls,Invented sample data,True
+chester-township-pa,2023-12-01,police_calls,205.0,calls,Invented sample data,True
+chester-township-pa,2024-01-01,water_demand,8.48,million gallons,Invented sample data,True
+chester-township-pa,2024-01-01,sewer_flow,12.38,million gallons,Invented sample data,True
+chester-township-pa,2024-01-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-01-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-01-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2024-01-01,police_calls,216.0,calls,Invented sample data,True
+chester-township-pa,2024-02-01,water_demand,8.79,million gallons,Invented sample data,True
+chester-township-pa,2024-02-01,sewer_flow,11.41,million gallons,Invented sample data,True
+chester-township-pa,2024-02-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-02-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-02-01,ambulance_calls,39.0,calls,Invented sample data,True
+chester-township-pa,2024-02-01,police_calls,212.0,calls,Invented sample data,True
+chester-township-pa,2024-03-01,water_demand,9.33,million gallons,Invented sample data,True
+chester-township-pa,2024-03-01,sewer_flow,11.98,million gallons,Invented sample data,True
+chester-township-pa,2024-03-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2024-03-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-03-01,ambulance_calls,46.0,calls,Invented sample data,True
+chester-township-pa,2024-03-01,police_calls,219.0,calls,Invented sample data,True
+chester-township-pa,2024-04-01,water_demand,9.31,million gallons,Invented sample data,True
+chester-township-pa,2024-04-01,sewer_flow,11.11,million gallons,Invented sample data,True
+chester-township-pa,2024-04-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-04-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-04-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2024-04-01,police_calls,215.0,calls,Invented sample data,True
+chester-township-pa,2024-05-01,water_demand,10.31,million gallons,Invented sample data,True
+chester-township-pa,2024-05-01,sewer_flow,11.96,million gallons,Invented sample data,True
+chester-township-pa,2024-05-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2024-05-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-05-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2024-05-01,police_calls,218.0,calls,Invented sample data,True
+chester-township-pa,2024-06-01,water_demand,10.4,million gallons,Invented sample data,True
+chester-township-pa,2024-06-01,sewer_flow,11.85,million gallons,Invented sample data,True
+chester-township-pa,2024-06-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2024-06-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-06-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2024-06-01,police_calls,191.0,calls,Invented sample data,True
+chester-township-pa,2024-07-01,water_demand,10.85,million gallons,Invented sample data,True
+chester-township-pa,2024-07-01,sewer_flow,12.32,million gallons,Invented sample data,True
+chester-township-pa,2024-07-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-07-01,ambulance_calls,47.0,calls,Invented sample data,True
+chester-township-pa,2024-07-01,police_calls,210.0,calls,Invented sample data,True
+chester-township-pa,2024-08-01,water_demand,10.95,million gallons,Invented sample data,True
+chester-township-pa,2024-08-01,sewer_flow,11.64,million gallons,Invented sample data,True
+chester-township-pa,2024-08-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-08-01,ambulance_calls,46.0,calls,Invented sample data,True
+chester-township-pa,2024-08-01,police_calls,202.0,calls,Invented sample data,True
+chester-township-pa,2024-09-01,water_demand,10.46,million gallons,Invented sample data,True
+chester-township-pa,2024-09-01,sewer_flow,10.56,million gallons,Invented sample data,True
+chester-township-pa,2024-09-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-09-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2024-09-01,police_calls,227.0,calls,Invented sample data,True
+chester-township-pa,2024-10-01,water_demand,9.66,million gallons,Invented sample data,True
+chester-township-pa,2024-10-01,sewer_flow,12.6,million gallons,Invented sample data,True
+chester-township-pa,2024-10-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2024-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-10-01,ambulance_calls,40.0,calls,Invented sample data,True
+chester-township-pa,2024-10-01,police_calls,215.0,calls,Invented sample data,True
+chester-township-pa,2024-11-01,water_demand,9.02,million gallons,Invented sample data,True
+chester-township-pa,2024-11-01,sewer_flow,12.15,million gallons,Invented sample data,True
+chester-township-pa,2024-11-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2024-11-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-11-01,ambulance_calls,43.0,calls,Invented sample data,True
+chester-township-pa,2024-11-01,police_calls,210.0,calls,Invented sample data,True
+chester-township-pa,2024-12-01,water_demand,8.44,million gallons,Invented sample data,True
+chester-township-pa,2024-12-01,sewer_flow,11.7,million gallons,Invented sample data,True
+chester-township-pa,2024-12-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2024-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2024-12-01,ambulance_calls,47.0,calls,Invented sample data,True
+chester-township-pa,2024-12-01,police_calls,211.0,calls,Invented sample data,True
+chester-township-pa,2025-01-01,water_demand,8.35,million gallons,Invented sample data,True
+chester-township-pa,2025-01-01,sewer_flow,12.54,million gallons,Invented sample data,True
+chester-township-pa,2025-01-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2025-01-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-01-01,ambulance_calls,44.0,calls,Invented sample data,True
+chester-township-pa,2025-01-01,police_calls,203.0,calls,Invented sample data,True
+chester-township-pa,2025-02-01,water_demand,8.55,million gallons,Invented sample data,True
+chester-township-pa,2025-02-01,sewer_flow,12.48,million gallons,Invented sample data,True
+chester-township-pa,2025-02-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2025-02-01,breaks_other_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2025-02-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2025-02-01,police_calls,197.0,calls,Invented sample data,True
+chester-township-pa,2025-03-01,water_demand,9.26,million gallons,Invented sample data,True
+chester-township-pa,2025-03-01,sewer_flow,11.67,million gallons,Invented sample data,True
+chester-township-pa,2025-03-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2025-03-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-03-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2025-03-01,police_calls,205.0,calls,Invented sample data,True
+chester-township-pa,2025-04-01,water_demand,9.85,million gallons,Invented sample data,True
+chester-township-pa,2025-04-01,sewer_flow,12.32,million gallons,Invented sample data,True
+chester-township-pa,2025-04-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-04-01,breaks_other_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2025-04-01,ambulance_calls,41.0,calls,Invented sample data,True
+chester-township-pa,2025-04-01,police_calls,205.0,calls,Invented sample data,True
+chester-township-pa,2025-05-01,water_demand,9.71,million gallons,Invented sample data,True
+chester-township-pa,2025-05-01,sewer_flow,11.48,million gallons,Invented sample data,True
+chester-township-pa,2025-05-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-05-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-05-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2025-05-01,police_calls,202.0,calls,Invented sample data,True
+chester-township-pa,2025-06-01,water_demand,10.39,million gallons,Invented sample data,True
+chester-township-pa,2025-06-01,sewer_flow,12.07,million gallons,Invented sample data,True
+chester-township-pa,2025-06-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-06-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-06-01,ambulance_calls,46.0,calls,Invented sample data,True
+chester-township-pa,2025-06-01,police_calls,204.0,calls,Invented sample data,True
+chester-township-pa,2025-07-01,water_demand,11.0,million gallons,Invented sample data,True
+chester-township-pa,2025-07-01,sewer_flow,12.52,million gallons,Invented sample data,True
+chester-township-pa,2025-07-01,breaks_1965_1975_mains,2.0,breaks,Invented sample data,True
+chester-township-pa,2025-07-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-07-01,ambulance_calls,46.0,calls,Invented sample data,True
+chester-township-pa,2025-07-01,police_calls,218.0,calls,Invented sample data,True
+chester-township-pa,2025-08-01,water_demand,10.48,million gallons,Invented sample data,True
+chester-township-pa,2025-08-01,sewer_flow,11.26,million gallons,Invented sample data,True
+chester-township-pa,2025-08-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2025-08-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-08-01,ambulance_calls,47.0,calls,Invented sample data,True
+chester-township-pa,2025-08-01,police_calls,214.0,calls,Invented sample data,True
+chester-township-pa,2025-09-01,water_demand,9.74,million gallons,Invented sample data,True
+chester-township-pa,2025-09-01,sewer_flow,12.03,million gallons,Invented sample data,True
+chester-township-pa,2025-09-01,breaks_1965_1975_mains,1.0,breaks,Invented sample data,True
+chester-township-pa,2025-09-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-09-01,ambulance_calls,47.0,calls,Invented sample data,True
+chester-township-pa,2025-09-01,police_calls,204.0,calls,Invented sample data,True
+chester-township-pa,2025-10-01,water_demand,9.79,million gallons,Invented sample data,True
+chester-township-pa,2025-10-01,sewer_flow,11.4,million gallons,Invented sample data,True
+chester-township-pa,2025-10-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-10-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-10-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2025-10-01,police_calls,215.0,calls,Invented sample data,True
+chester-township-pa,2025-11-01,water_demand,9.3,million gallons,Invented sample data,True
+chester-township-pa,2025-11-01,sewer_flow,11.73,million gallons,Invented sample data,True
+chester-township-pa,2025-11-01,breaks_1965_1975_mains,3.0,breaks,Invented sample data,True
+chester-township-pa,2025-11-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-11-01,ambulance_calls,46.0,calls,Invented sample data,True
+chester-township-pa,2025-11-01,police_calls,210.0,calls,Invented sample data,True
+chester-township-pa,2025-12-01,water_demand,8.85,million gallons,Invented sample data,True
+chester-township-pa,2025-12-01,sewer_flow,11.66,million gallons,Invented sample data,True
+chester-township-pa,2025-12-01,breaks_1965_1975_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-12-01,breaks_other_mains,0.0,breaks,Invented sample data,True
+chester-township-pa,2025-12-01,ambulance_calls,45.0,calls,Invented sample data,True
+chester-township-pa,2025-12-01,police_calls,211.0,calls,Invented sample data,True

@@ -1,0 +1,26 @@
+standard,value,unit,note,source,is_synthetic
+local_share_township,1,share,Share of cost the township pays for assets it owns,Invented sample data,True
+local_share_water,0.25,share,Assumed township contribution to water main projects,Invented sample data,True
+local_share_sewer,0.3,share,Assumed township contribution to sewer projects,Invented sample data,True
+local_share_schools,0,share,School costs are not paid from the township budget,Invented sample data,True
+capital_growth,0.02,share per year,Assumed yearly growth of the capital budget,Invented sample data,True
+poor_condition,2.5,score out of 5,Assets at or below this score need work,Invented sample data,True
+calls_per_ambulance,420,calls per year,Yearly calls one ambulance can handle,Invented sample data,True
+ambulance_calls_per_senior,0.37,calls per year,Yearly ambulance calls per resident aged 65 and over,Invented sample data,True
+ambulance_calls_per_other,0.082,calls per year,Yearly ambulance calls per younger resident,Invented sample data,True
+park_acres_per_1000,6,acres,"Park land per 1,000 residents",Invented sample data,True
+park_acre_cost,95000,dollars,Cost of one new park acre,Invented sample data,True
+water_gallons_per_person_day,78,gallons,Average water use,Invented sample data,True
+people_per_home,2.6,people,Average household size,Invented sample data,True
+senior_places_per_100,12,places,Program places per 100 residents aged 65 and over,Invented sample data,True
+senior_place_cost,14000,dollars,Cost to add one program place,Invented sample data,True
+school_seat_target_use,0.9,share,Seats in use at a well-sized school,Invented sample data,True
+healthy_vacancy_rate,0.06,share,Vacancy that lets people move without leaving homes empty,Invented sample data,True
+home_repair_cost,24000,dollars,Average cost to make one older resident's home safe,Invented sample data,True
+home_repair_share,0.1,share,Share of older residents who need that repair within 10 years,Invented sample data,True
+weight_safety,0.35,share,Ranking weight: safety,Invented sample data,True
+weight_condition,0.3,share,Ranking weight: condition,Invented sample data,True
+weight_people,0.2,share,Ranking weight: people served,Invented sample data,True
+weight_cost,0.15,share,Ranking weight: people served per dollar,Invented sample data,True
+scenario_moves,12,people per year,Net moves added in the high scenario and removed in the low one,Invented sample data,True
+outlier_limit,0.25,share,Flag a year this far from the years beside it,Invented sample data,True

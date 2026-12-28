@@ -1,0 +1,3 @@
+place_id,name,kind,county,state,zip_codes,has_data,source,is_synthetic
+chester-township-pa,Chester Township,township,Delaware County,PA,19013,True,Public reference,False
+chester-city-pa,City of Chester,city,Delaware County,PA,19013,False,Public reference,False

@@ -1,0 +1,121 @@
+place_id,asset_id,asset_type,name,zone,install_year,expected_life,condition,condition_year,quantity,unit,capacity,replacement_cost,people_served,responsible_body,source,is_synthetic
+chester-township-pa,water_main-01,water_main,Water main 1,Northwest,1966,60,1.5,2024,0.29,miles,,357000.0,132,Water utility,Invented sample data,True
+chester-township-pa,water_main-02,water_main,Water main 2,Northeast,1967,60,2.2,2024,0.38,miles,,477000.0,194,Water utility,Invented sample data,True
+chester-township-pa,water_main-03,water_main,Water main 3,Central,1968,60,1.8,2024,0.36,miles,,453000.0,118,Water utility,Invented sample data,True
+chester-township-pa,water_main-04,water_main,Water main 4,South,1968,60,2.0,2024,0.35,miles,,441000.0,113,Water utility,Invented sample data,True
+chester-township-pa,water_main-05,water_main,Water main 5,Northwest,1969,60,2.1,2024,0.37,miles,,462000.0,130,Water utility,Invented sample data,True
+chester-township-pa,water_main-06,water_main,Water main 6,Northeast,1966,60,1.7,2024,0.29,miles,,365000.0,103,Water utility,Invented sample data,True
+chester-township-pa,water_main-07,water_main,Water main 7,Central,1971,60,1.6,2024,0.37,miles,,464000.0,142,Water utility,Invented sample data,True
+chester-township-pa,water_main-08,water_main,Water main 8,South,1967,60,2.1,2024,0.31,miles,,390000.0,167,Water utility,Invented sample data,True
+chester-township-pa,water_main-09,water_main,Water main 9,Northwest,1965,60,1.5,2024,0.28,miles,,348000.0,97,Water utility,Invented sample data,True
+chester-township-pa,water_main-10,water_main,Water main 10,Northeast,1966,60,2.1,2024,0.34,miles,,420000.0,114,Water utility,Invented sample data,True
+chester-township-pa,water_main-11,water_main,Water main 11,Central,1969,60,1.4,2024,0.26,miles,,321000.0,97,Water utility,Invented sample data,True
+chester-township-pa,water_main-12,water_main,Water main 12,South,1970,60,1.5,2024,0.32,miles,,396000.0,176,Water utility,Invented sample data,True
+chester-township-pa,water_main-13,water_main,Water main 13,Northwest,1968,60,1.4,2024,0.29,miles,,365000.0,160,Water utility,Invented sample data,True
+chester-township-pa,water_main-14,water_main,Water main 14,Northeast,1965,60,1.5,2024,0.25,miles,,310000.0,146,Water utility,Invented sample data,True
+chester-township-pa,water_main-15,water_main,Water main 15,Central,2001,90,4.5,2024,0.29,miles,,358000.0,171,Water utility,Invented sample data,True
+chester-township-pa,water_main-16,water_main,Water main 16,South,1998,90,3.1,2024,0.41,miles,,509000.0,184,Water utility,Invented sample data,True
+chester-township-pa,water_main-17,water_main,Water main 17,Northwest,1990,90,4.5,2024,0.35,miles,,431000.0,209,Water utility,Invented sample data,True
+chester-township-pa,water_main-18,water_main,Water main 18,Northeast,2011,90,4.7,2024,0.38,miles,,480000.0,135,Water utility,Invented sample data,True
+chester-township-pa,water_main-19,water_main,Water main 19,Central,1986,90,4.3,2024,0.38,miles,,478000.0,204,Water utility,Invented sample data,True
+chester-township-pa,water_main-20,water_main,Water main 20,South,1999,90,3.3,2024,0.35,miles,,434000.0,107,Water utility,Invented sample data,True
+chester-township-pa,water_main-21,water_main,Water main 21,Northwest,2015,90,4.2,2024,0.34,miles,,427000.0,164,Water utility,Invented sample data,True
+chester-township-pa,water_main-22,water_main,Water main 22,Northeast,2003,90,4.3,2024,0.38,miles,,479000.0,157,Water utility,Invented sample data,True
+chester-township-pa,water_main-23,water_main,Water main 23,Central,1999,90,3.5,2024,0.24,miles,,299000.0,100,Water utility,Invented sample data,True
+chester-township-pa,water_main-24,water_main,Water main 24,South,2007,90,3.2,2024,0.26,miles,,331000.0,99,Water utility,Invented sample data,True
+chester-township-pa,water_main-25,water_main,Water main 25,Northwest,2009,90,3.7,2024,0.23,miles,,293000.0,110,Water utility,Invented sample data,True
+chester-township-pa,water_main-26,water_main,Water main 26,Northeast,2009,90,4.1,2024,0.33,miles,,418000.0,92,Water utility,Invented sample data,True
+chester-township-pa,water_main-27,water_main,Water main 27,Central,2002,90,4.2,2024,0.35,miles,,442000.0,142,Water utility,Invented sample data,True
+chester-township-pa,water_main-28,water_main,Water main 28,South,1996,90,4.2,2024,0.33,miles,,415000.0,148,Water utility,Invented sample data,True
+chester-township-pa,sewer_main-01,sewer_main,Sewer main 1,Northwest,1982,80,3.6,2023,0.33,miles,,350000.0,259,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-02,sewer_main,Sewer main 2,Northeast,2006,80,3.0,2023,0.4,miles,,420000.0,199,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-03,sewer_main,Sewer main 3,Central,2001,80,4.4,2023,0.36,miles,,374000.0,185,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-04,sewer_main,Sewer main 4,South,2007,80,4.1,2023,0.3,miles,,311000.0,207,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-05,sewer_main,Sewer main 5,Northwest,1992,80,4.3,2023,0.3,miles,,317000.0,196,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-06,sewer_main,Sewer main 6,Northeast,1987,80,2.6,2023,0.27,miles,,287000.0,140,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-07,sewer_main,Sewer main 7,Central,1967,80,3.7,2023,0.36,miles,,381000.0,199,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-08,sewer_main,Sewer main 8,South,1980,80,3.2,2023,0.38,miles,,403000.0,172,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-09,sewer_main,Sewer main 9,Northwest,1987,80,4.3,2023,0.46,miles,,478000.0,238,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-10,sewer_main,Sewer main 10,Northeast,2000,80,3.1,2023,0.3,miles,,320000.0,228,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-11,sewer_main,Sewer main 11,Central,1971,80,2.5,2023,0.41,miles,,427000.0,245,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-12,sewer_main,Sewer main 12,South,1979,80,4.2,2023,0.49,miles,,512000.0,258,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-13,sewer_main,Sewer main 13,Northwest,1994,80,3.3,2023,0.25,miles,,268000.0,179,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-14,sewer_main,Sewer main 14,Northeast,1976,80,4.1,2023,0.26,miles,,277000.0,181,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-15,sewer_main,Sewer main 15,Central,1992,80,3.1,2023,0.42,miles,,438000.0,205,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-16,sewer_main,Sewer main 16,South,2003,80,3.5,2023,0.33,miles,,349000.0,139,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-17,sewer_main,Sewer main 17,Northwest,1992,80,2.4,2023,0.41,miles,,426000.0,128,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-18,sewer_main,Sewer main 18,Northeast,1974,80,3.0,2023,0.36,miles,,380000.0,190,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-19,sewer_main,Sewer main 19,Central,1968,80,2.7,2023,0.28,miles,,295000.0,232,Sewer authority,Invented sample data,True
+chester-township-pa,sewer_main-20,sewer_main,Sewer main 20,South,1994,80,3.9,2023,0.29,miles,,300000.0,184,Sewer authority,Invented sample data,True
+chester-township-pa,storm_drain-01,storm_drain,Storm drain group 1,Northwest,1981,70,3.0,2024,0.29,miles,,423000.0,203,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-02,storm_drain,Storm drain group 2,Northeast,1984,70,3.9,2024,0.26,miles,,527000.0,225,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-03,storm_drain,Storm drain group 3,Central,1963,70,1.9,2024,0.22,miles,,439000.0,191,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-04,storm_drain,Storm drain group 4,South,1987,70,3.2,2024,0.19,miles,,520000.0,174,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-05,storm_drain,Storm drain group 5,Northwest,1981,70,2.9,2024,0.18,miles,,559000.0,192,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-06,storm_drain,Storm drain group 6,Northeast,1995,70,3.0,2024,0.22,miles,,433000.0,244,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-07,storm_drain,Storm drain group 7,Central,1965,70,1.7,2024,0.3,miles,,523000.0,202,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-08,storm_drain,Storm drain group 8,South,2011,70,3.1,2024,0.23,miles,,474000.0,207,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-09,storm_drain,Storm drain group 9,Northwest,1995,70,3.3,2024,0.18,miles,,457000.0,198,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-10,storm_drain,Storm drain group 10,Northeast,2007,70,4.3,2024,0.18,miles,,524000.0,197,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-11,storm_drain,Storm drain group 11,Central,1965,70,1.4,2024,0.19,miles,,523000.0,233,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-12,storm_drain,Storm drain group 12,South,2005,70,4.2,2024,0.16,miles,,447000.0,221,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-13,storm_drain,Storm drain group 13,Northwest,1996,70,3.8,2024,0.16,miles,,431000.0,183,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-14,storm_drain,Storm drain group 14,Northeast,1992,70,3.0,2024,0.23,miles,,441000.0,224,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-15,storm_drain,Storm drain group 15,Central,1958,70,1.6,2024,0.19,miles,,503000.0,162,Chester Township,Invented sample data,True
+chester-township-pa,storm_drain-16,storm_drain,Storm drain group 16,South,2008,70,3.2,2024,0.26,miles,,522000.0,249,Chester Township,Invented sample data,True
+chester-township-pa,road-01,road,Road section 1,Northwest,1997,20,3.9,2022,0.26,miles,,101000.0,247,Chester Township,Invented sample data,True
+chester-township-pa,road-02,road,Road section 2,Northeast,2012,20,3.8,2022,0.33,miles,,129000.0,228,Chester Township,Invented sample data,True
+chester-township-pa,road-03,road,Road section 3,Central,2005,20,1.9,2022,0.4,miles,,156000.0,355,Chester Township,Invented sample data,True
+chester-township-pa,road-04,road,Road section 4,South,2014,20,3.5,2022,0.3,miles,,117000.0,274,Chester Township,Invented sample data,True
+chester-township-pa,road-05,road,Road section 5,Northwest,1997,20,3.3,2022,0.44,miles,,172000.0,415,Chester Township,Invented sample data,True
+chester-township-pa,road-06,road,Road section 6,Northeast,1996,20,2.9,2022,0.21,miles,,82000.0,172,Chester Township,Invented sample data,True
+chester-township-pa,road-07,road,Road section 7,Central,2012,20,1.7,2022,0.38,miles,,148000.0,198,Chester Township,Invented sample data,True
+chester-township-pa,road-08,road,Road section 8,South,2014,20,1.8,2022,0.27,miles,,105000.0,181,Chester Township,Invented sample data,True
+chester-township-pa,road-09,road,Road section 9,Northwest,2010,20,2.4,2022,0.31,miles,,121000.0,260,Chester Township,Invented sample data,True
+chester-township-pa,road-10,road,Road section 10,Northeast,2008,20,2.5,2022,0.31,miles,,121000.0,405,Chester Township,Invented sample data,True
+chester-township-pa,road-11,road,Road section 11,Central,2010,20,3.4,2022,0.31,miles,,121000.0,327,Chester Township,Invented sample data,True
+chester-township-pa,road-12,road,Road section 12,South,2016,20,2.4,2022,0.2,miles,,78000.0,174,Chester Township,Invented sample data,True
+chester-township-pa,road-13,road,Road section 13,Northwest,2011,20,3.6,2022,0.38,miles,,148000.0,206,Chester Township,Invented sample data,True
+chester-township-pa,road-14,road,Road section 14,Northeast,2017,20,2.3,2022,0.31,miles,,121000.0,171,Chester Township,Invented sample data,True
+chester-township-pa,road-15,road,Road section 15,Central,2014,20,3.7,2022,0.29,miles,,113000.0,252,Chester Township,Invented sample data,True
+chester-township-pa,road-16,road,Road section 16,South,2010,20,4.0,2022,0.42,miles,,164000.0,126,Chester Township,Invented sample data,True
+chester-township-pa,road-17,road,Road section 17,Northwest,2005,20,2.0,2022,0.22,miles,,86000.0,199,Chester Township,Invented sample data,True
+chester-township-pa,road-18,road,Road section 18,Northeast,2016,20,1.6,2022,0.34,miles,,133000.0,367,Chester Township,Invented sample data,True
+chester-township-pa,road-19,road,Road section 19,Central,1997,20,3.0,2022,0.39,miles,,152000.0,387,Chester Township,Invented sample data,True
+chester-township-pa,road-20,road,Road section 20,South,2018,20,3.5,2022,0.35,miles,,136000.0,200,Chester Township,Invented sample data,True
+chester-township-pa,road-21,road,Road section 21,Northwest,2007,20,4.0,2022,0.45,miles,,176000.0,168,Chester Township,Invented sample data,True
+chester-township-pa,road-22,road,Road section 22,Northeast,2004,20,2.6,2022,0.23,miles,,90000.0,324,Chester Township,Invented sample data,True
+chester-township-pa,road-23,road,Road section 23,Central,2001,20,3.0,2022,0.39,miles,,152000.0,367,Chester Township,Invented sample data,True
+chester-township-pa,road-24,road,Road section 24,South,2001,20,2.2,2022,0.4,miles,,156000.0,109,Chester Township,Invented sample data,True
+chester-township-pa,road-25,road,Road section 25,Northwest,2017,20,3.8,2022,0.41,miles,,160000.0,135,Chester Township,Invented sample data,True
+chester-township-pa,road-26,road,Road section 26,Northeast,2014,20,2.4,2022,0.23,miles,,90000.0,286,Chester Township,Invented sample data,True
+chester-township-pa,road-27,road,Road section 27,Central,2011,20,1.8,2022,0.31,miles,,121000.0,327,Chester Township,Invented sample data,True
+chester-township-pa,road-28,road,Road section 28,South,1997,20,2.1,2022,0.29,miles,,113000.0,273,Chester Township,Invented sample data,True
+chester-township-pa,road-29,road,Road section 29,Northwest,2005,20,2.2,2022,0.31,miles,,121000.0,148,Chester Township,Invented sample data,True
+chester-township-pa,road-30,road,Road section 30,Northeast,2006,20,4.0,2022,0.41,miles,,160000.0,401,Chester Township,Invented sample data,True
+chester-township-pa,building-01,building,Township office,Central,1968,60,2.4,2023,9200,square feet,,2300000,4075,Chester Township,Invented sample data,True
+chester-township-pa,building-02,building,Public works garage,South,1974,55,2.1,2023,7600,square feet,,1450000,4075,Chester Township,Invented sample data,True
+chester-township-pa,building-03,building,Emergency services station,Northeast,1981,60,3.0,2023,8100,square feet,,2600000,4075,Chester Township,Invented sample data,True
+chester-township-pa,building-04,building,Community center,Central,1977,55,2.6,2023,6400,square feet,70,1700000,1900,Chester Township,Invented sample data,True
+chester-township-pa,school-01,school,Neighborhood school seats,Central,1971,70,3.1,2023,88000,square feet,700,24000000,640,Chester Upland School District,Invented sample data,True
+chester-township-pa,park-01,park,Park 1,Northwest,1975,40,3.2,2024,4.5,acres,,428000.0,981,Chester Township,Invented sample data,True
+chester-township-pa,park-02,park,Park 2,Northeast,1981,40,2.8,2024,3,acres,,285000,834,Chester Township,Invented sample data,True
+chester-township-pa,park-03,park,Park 3,Central,1987,40,3.0,2024,2.5,acres,,238000.0,498,Chester Township,Invented sample data,True
+chester-township-pa,park-04,park,Park 4,South,1993,40,3.8,2024,6,acres,,570000,1072,Chester Township,Invented sample data,True
+chester-township-pa,park-05,park,Park 5,South,1999,40,3.3,2024,1.5,acres,,142000.0,896,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-01,vehicle,Ambulance 1,All,2022,10,4.0,2025,1,vehicles,,260000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-02,vehicle,Ambulance 2,All,2019,10,2.9,2025,1,vehicles,,260000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-03,vehicle,Fire engine 3,All,2014,20,3.1,2025,1,vehicles,,780000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-04,vehicle,Dump truck 4,All,2021,15,4.1,2025,1,vehicles,,165000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-05,vehicle,Dump truck 5,All,2024,15,4.8,2025,1,vehicles,,165000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-06,vehicle,Snow plow 6,All,2013,15,2.2,2025,1,vehicles,,140000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-07,vehicle,Street sweeper 7,All,2013,12,1.5,2025,1,vehicles,,240000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-08,vehicle,Police car 8,All,2024,7,4.5,2025,1,vehicles,,62000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-09,vehicle,Police car 9,All,2019,7,2.0,2025,1,vehicles,,62000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-10,vehicle,Police car 10,All,2021,7,3.0,2025,1,vehicles,,62000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-11,vehicle,Pickup truck 11,All,2021,12,3.8,2025,1,vehicles,,48000,4075,Chester Township,Invented sample data,True
+chester-township-pa,vehicle-12,vehicle,Pickup truck 12,All,2023,12,4.4,2025,1,vehicles,,48000,4075,Chester Township,Invented sample data,True
+chester-township-pa,street_light-01,street_light,"Street lights, Northwest",Northwest,1998,30,2.8,2024,85,lights,,119000,1000,Chester Township,Invented sample data,True
+chester-township-pa,street_light-02,street_light,"Street lights, Northeast",Northeast,2000,30,3.0,2024,85,lights,,119000,1000,Chester Township,Invented sample data,True
+chester-township-pa,street_light-03,street_light,"Street lights, Central",Central,2002,30,3.2,2024,85,lights,,119000,1000,Chester Township,Invented sample data,True
+chester-township-pa,street_light-04,street_light,"Street lights, South",South,2004,30,3.4,2024,85,lights,,119000,1000,Chester Township,Invented sample data,True
