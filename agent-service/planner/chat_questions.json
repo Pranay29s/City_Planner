@@ -18,5 +18,9 @@
   {"ask": "What if 200 homes are built by 2030?", "expect": ["4,573"]},
   {"ask": "What if 50 new homes are built?", "expect": ["4,1"]},
   {"ask": "Who will win the next election?", "expect": [], "decline": true},
-  {"ask": "Can you write me a pizza recipe?", "expect": [], "decline": true}
+  {"ask": "Can you write me a pizza recipe?", "expect": [], "decline": true},
+  {"ask": "Replacing ambulances is not the township's responsibility.", "expect": ["9."], "changes": ["ambulances"]},
+  {"ask": "We already replaced the fire engine, so remove it.", "expect": ["9."], "changes": ["fire-engine"]},
+  {"ask": "Is replacing the ambulances the township's responsibility?", "expect": []},
+  {"ask": "What would happen to the budget gap if we dropped the fire engine?", "expect": []}
 ]

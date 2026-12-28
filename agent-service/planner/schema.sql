@@ -38,6 +38,8 @@ CREATE TABLE IF NOT EXISTS planning_standards (
 CREATE TABLE IF NOT EXISTS reports (
   report_id uuid PRIMARY KEY, place_id text NOT NULL REFERENCES places, status text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now(), finished_at timestamptz, body jsonb, error text);
+-- The report with the person's changes applied. Empty when there are none.
+ALTER TABLE reports ADD COLUMN IF NOT EXISTS revised jsonb;
 CREATE TABLE IF NOT EXISTS report_events (
   id bigserial PRIMARY KEY, report_id uuid NOT NULL REFERENCES reports, step text NOT NULL, detail text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now());

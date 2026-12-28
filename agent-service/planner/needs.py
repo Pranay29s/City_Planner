@@ -11,6 +11,11 @@ from .forecast import summary
 SECTORS = {"schools": "Schools", "water": "Water and sewer", "roads": "Roads", "safety": "Safety and health", "housing": "Housing and land"}
 LOCAL_SHARE = {"Chester Township": "local_share_township", "Water utility": "local_share_water", "Sewer authority": "local_share_sewer",
                "Chester Upland School District": "local_share_schools"}
+THIRD_AMBULANCE = "Do not add a third ambulance. Replacing the current ones on time covers expected calls."
+SHARED_SCHEDULE = "Agree a shared replacement schedule with the water utility and sewer authority before setting dates."
+ROAD_SURVEY = "Carry out a new road condition survey before setting the resurfacing order."
+# Advice that only makes sense while the plan has a project whose key starts this way.
+ACTION_PROJECTS = {THIRD_AMBULANCE: ("ambulances",), SHARED_SCHEDULE: ("water-mains", "sewers"), ROAD_SURVEY: ("roads-",)}
 PUBLIC_WORKS = "Dump truck|Snow plow|Street sweeper|Pickup"
 
 
@@ -147,7 +152,7 @@ def water(ds, runs, issues) -> SectorNeeds:
              Fact("Water use in 2025", round(ds.usage_by_year("water_demand")[LAST_YEAR]), "million gallons", "service_usage"), Fact("Water use expected in 2035", round(demand), "million gallons", "forecast")]
     projects = by_zone(ds, "water_main", "water-mains", "Replace failing water mains", "water", lambda z: .85) + by_zone(ds, "sewer_main", "sewers", "Repair worn sewer mains", "water", lambda z: .55) \
         + by_zone(ds, "storm_drain", "drains", "Rebuild storm drains", "water", lambda z: 1 if z == worst else .6)
-    actions = ["Agree a shared replacement schedule with the water utility and sewer authority before setting dates."]
+    actions = [SHARED_SCHEDULE]
     return SectorNeeds("water", SECTORS["water"], facts, projects, actions, issues, "medium" if issues else "high")
 
 
@@ -166,7 +171,7 @@ def roads(ds, runs, issues) -> SectorNeeds:
     if len(due):
         projects.append(bundle(ds, due, "street-lights", "Replace street lights at the end of their life", "roads", .35, earliest=int((due.install_year + due.expected_life).min())))
     projects += vehicles(ds, PUBLIC_WORKS, "works-vehicles", "Replace public works vehicles as they wear out", "roads", .3)
-    return SectorNeeds("roads", SECTORS["roads"], facts, projects, ["Carry out a new road condition survey before setting the resurfacing order."], issues, "low" if issues else "high")
+    return SectorNeeds("roads", SECTORS["roads"], facts, projects, [ROAD_SURVEY], issues, "low" if issues else "high")
 
 
 def safety(ds, runs, issues) -> SectorNeeds:
@@ -186,7 +191,7 @@ def safety(ds, runs, issues) -> SectorNeeds:
     if short:
         cost = short * std["senior_place_cost"]
         projects.append(Project("senior-places", f"Add {short} senior program places", "safety", cost, cost, "Chester Township", .55, .5, end["seniors"]))
-    actions = [] if expected > capacity else ["Do not add a third ambulance. Replacing the current ones on time covers expected calls."]
+    actions = [] if expected > capacity else [THIRD_AMBULANCE]
     return SectorNeeds("safety", SECTORS["safety"], facts, projects, actions, issues, "medium" if issues else "high")
 
 

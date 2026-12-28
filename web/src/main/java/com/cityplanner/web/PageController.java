@@ -85,6 +85,16 @@ class PageController {
         return "report";
     }
 
+    /** Undoes one change and returns the new results page, from which the browser takes the parts that changed. */
+    @PostMapping("/reports/{id}/changes/{change}/undo")
+    String undo(@PathVariable String id, @PathVariable String change, Model page) {
+        if (!change.matches("[0-9a-f]{32}")) {
+            throw new AgentClient.NotFound();
+        }
+        agent.undoChange(Ids.check(id), change);
+        return report(id, page);
+    }
+
     @ExceptionHandler(AgentClient.NotFound.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     String notFound(Model page) {

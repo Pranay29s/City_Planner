@@ -40,3 +40,17 @@ def test_errors(client):
     assert client.post("/reports", json={"place_id": "chester-city-pa"}).status_code == 404
     assert client.get("/reports/00000000-0000-0000-0000-000000000000").status_code == 404
     assert client.post("/places/resolve", json={"query": ""}).status_code == 422
+
+
+def test_chat_changes_the_plan_and_undo_restores_it(client):
+    report_id = client.post("/reports", json={"place_id": "chester-township-pa"}).json()["report_id"]
+    client.get(f"/reports/{report_id}/events")
+    before = client.get(f"/reports/{report_id}").json()["body"]
+    asked = events(client.post(f"/reports/{report_id}/chat", json={"question": "Should we replace the ambulances?"}).text)
+    assert "changed" not in [name for name, _ in asked]
+    told = events(client.post(f"/reports/{report_id}/chat", json={"question": "Replacing ambulances is not township responsibility"}).text)
+    assert [name for name, _ in told] == ["changed", "token", "end"]
+    body = client.get(f"/reports/{report_id}").json()["body"]
+    assert "ambulances" not in [p["key"] for p in body["plan"]["projects"]]
+    assert client.delete(f"/reports/{report_id}/changes/{body['changes'][0]['id']}").status_code == 204
+    assert client.get(f"/reports/{report_id}").json()["body"] == before

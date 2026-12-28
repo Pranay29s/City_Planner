@@ -48,9 +48,15 @@ def finish_report(pool, report_id: str, body: dict | None, error: str | None = N
 
 
 def get_report(pool, report_id: str) -> dict | None:
+    """`body` includes the person's changes. `original` does not."""
     with pool.connection() as conn:
-        row = conn.execute("SELECT report_id, place_id, status, body, error FROM reports WHERE report_id = %s", (report_id,)).fetchone()
-    return dict(zip(["report_id", "place_id", "status", "body", "error"], [str(row[0]), *row[1:]])) if row else None
+        row = conn.execute("SELECT report_id, place_id, status, coalesce(revised, body), error, body FROM reports WHERE report_id = %s", (report_id,)).fetchone()
+    return dict(zip(["report_id", "place_id", "status", "body", "error", "original"], [str(row[0]), *row[1:]])) if row else None
+
+
+def save_revision(pool, report_id: str, body: dict | None) -> None:
+    with pool.connection() as conn:
+        conn.execute("UPDATE reports SET revised = %s WHERE report_id = %s", (Jsonb(body) if body else None, report_id))
 
 
 def events_after(pool, report_id: str, last_id: int) -> list[tuple]:

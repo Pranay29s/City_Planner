@@ -3,7 +3,7 @@
 <body>
 <th:block th:fragment="turn">
   <div class="msg user" th:text="${question}"></div>
-  <div class="msg assistant" hx-ext="sse" th:attr="sse-connect=@{/reports/{id}/chat/{turn}(id=${id},turn=${turn})}" sse-swap="token" sse-close="end" hx-swap="beforeend"></div>
+  <div class="msg assistant" hx-ext="sse" th:attr="sse-connect=@{/reports/{id}/chat/{turn}(id=${id},turn=${turn})}" sse-close="end"><span class="answer" sse-swap="token" hx-swap="beforeend"></span><span class="status" sse-swap="status"></span><span hidden th:attr="hx-get=@{/reports/{id}(id=${id})}" hx-trigger="sse:changed" hx-swap="none" hx-select-oob="#overview,#changes,#priorities,#needs,#plan,#sources"></span></div>
 </th:block>
 <th:block th:fragment="notice"><div class="msg assistant" th:text="${reply}"></div></th:block>
 </body>

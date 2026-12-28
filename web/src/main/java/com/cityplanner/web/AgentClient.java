@@ -43,6 +43,11 @@ class AgentClient {
         return call(request("/reports/" + id + "/chat"), Model.History.class);
     }
 
+    void undoChange(String id, String changeId) {
+        // Claude may rewrite parts of the report, so this can take much longer than other calls.
+        check(send(request("/reports/" + id + "/changes/" + changeId).DELETE().timeout(Duration.ofMinutes(5)), HttpResponse.BodyHandlers.discarding()).statusCode());
+    }
+
     void followReport(String id, BiPredicate<String, JsonNode> onEvent) {
         stream(request("/reports/" + id + "/events"), onEvent);
     }

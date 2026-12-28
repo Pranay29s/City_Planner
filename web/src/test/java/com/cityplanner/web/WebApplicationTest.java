@@ -32,6 +32,7 @@ class WebApplicationTest {
     private static final String BROKEN = "44444444-4444-4444-4444-444444444444";
     private static final HttpServer service = startService();
     private static final List<String> questions = new CopyOnWriteArrayList<>();
+    private static final List<String> undone = new CopyOnWriteArrayList<>();
 
     @LocalServerPort
     int port;
@@ -70,9 +71,14 @@ class WebApplicationTest {
             reply = "event: step\ndata: {\"step\":\"load\",\"detail\":\"Data loaded & checked\"}\n\nevent: end\ndata: {\"status\":\"done\"}\n\n";
         } else if (path.endsWith("/chat") && call.getRequestMethod().equals("POST")) {
             questions.add(body);
-            reply = "event: token\ndata: {\"text\":\"Not <b>yet</b>.\\n Ask later.\"}\n\nevent: end\ndata: {}\n\n";
+            reply = "event: status\ndata: {\"text\":\"Updating\"}\n\nevent: changed\ndata: {}\n\nevent: token\ndata: {\"text\":\"Not <b>yet</b>.\\n Ask later.\"}\n\nevent: end\ndata: {}\n\n";
         } else if (path.endsWith("/chat")) {
             reply = "{\"messages\":[{\"role\":\"user\",\"text\":\"An <i>old</i> question\"},{\"role\":\"assistant\",\"text\":\"An old answer\"}]}";
+        } else if (call.getRequestMethod().equals("DELETE")) {
+            undone.add(path);
+            call.sendResponseHeaders(204, -1);
+            call.close();
+            return;
         } else if (path.endsWith(DONE)) {
             reply = new String(WebApplicationTest.class.getResourceAsStream("/report.json").readAllBytes(), StandardCharsets.UTF_8);
         } else if (path.endsWith(RUNNING)) {
@@ -143,7 +149,7 @@ class WebApplicationTest {
     void resultsPageShowsTheServiceFiguresAndOldMessages() throws Exception {
         var response = get("/reports/" + DONE);
         assertThat(response.statusCode()).isEqualTo(200);
-        assertThat(response.body()).contains("Chester Township, 2026 to 2035", "4,046", "$9.6 million", "Demo mode", "Rebuild storm drains, Central zone",
+        assertThat(response.body()).contains("Chester Township, 2026 to 2035", "4,046", "Demo mode", "Rebuild storm drains, Central zone",
                 "An &lt;i&gt;old&lt;/i&gt; question", "An old answer");
         assertThat(response.headers().firstValue("Content-Security-Policy")).isPresent();
     }
@@ -154,7 +160,7 @@ class WebApplicationTest {
         assertThat(turn).contains("Do we need &lt;b&gt;a school?");
         Matcher stream = Pattern.compile("sse-connect=\"([^\"]+)\"").matcher(turn);
         assertThat(stream.find()).isTrue();
-        assertThat(get(stream.group(1)).body()).contains("Not &lt;b&gt;yet&lt;/b&gt;.", "event:end");
+        assertThat(get(stream.group(1)).body()).contains("event:status", "event:changed", "Not &lt;b&gt;yet&lt;/b&gt;.", "event:end");
         assertThat(get(stream.group(1)).body()).doesNotContain("event:token").contains("event:end");
         assertThat(questions).hasSize(1);
     }
@@ -164,6 +170,15 @@ class WebApplicationTest {
         assertThat(post("/reports/" + DONE + "/chat", "question=+").body()).contains("Type a question first.");
         assertThat(post("/reports/" + DONE + "/chat", "question=" + "a".repeat(2001)).body()).contains("under 2,000 characters");
         assertThat(questions).isEmpty();
+    }
+
+    @Test
+    void changesAreListedAndCanBeUndone() throws Exception {
+        assertThat(get("/reports/" + DONE).body()).contains("Changes you made", "Removed: Replace ambulances as they wear out", "Reason: The county pays", "$13.8 million");
+        String change = "0123456789abcdef0123456789abcdef";
+        assertThat(post("/reports/" + DONE + "/changes/" + change + "/undo", "").body()).contains("Top priorities");
+        assertThat(undone).containsExactly("/reports/" + DONE + "/changes/" + change);
+        assertThat(post("/reports/" + DONE + "/changes/other/undo", "").statusCode()).isEqualTo(404);
     }
 
     @Test

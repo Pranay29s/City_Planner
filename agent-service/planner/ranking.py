@@ -19,11 +19,14 @@ def score(projects: list[Project], ds: Dataset) -> dict[str, float]:
                                 + w["weight_cost"] * (order.index(p.key) + 1) / len(order)), 1) for p in projects}
 
 
-def plan(projects: list[Project], ds: Dataset) -> dict:
-    """Fund the highest scores first. A project may be paid for over several years, but only if it can be finished by 2035."""
-    if not projects:
-        return {"projects": [], "budget": [], "totals": {}}
-    scores, left, done, results = score(projects, ds), yearly_budget(ds), {}, {}
+def plan(projects: list[Project], ds: Dataset, compared_with: list[Project] | None = None, budget_per_year: float | None = None) -> dict:
+    """Fund the highest scores first. A project may be paid for over several years, but only if it can be finished by 2035.
+
+    Scores compare projects with each other. `compared_with` keeps them steady when some projects have been removed.
+    """
+    scores, left, done, results = score(compared_with or projects, ds), yearly_budget(ds), {}, {}
+    if budget_per_year is not None:
+        left = dict.fromkeys(left, budget_per_year)
     budget = dict(left)
     keys = {p.key for p in projects}
     waiting = sorted(projects, key=lambda p: (-scores[p.key], p.key))

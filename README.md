@@ -34,6 +34,10 @@ The default model is Claude Opus 5.6, which needs an account with 30-day data re
 
 Python code calculates every figure. Claude explains the figures and answers questions. Before a report is saved, each number in the text is compared with the calculated values, and sentences with a wrong number are rewritten or removed. Numbers spelled out as words are not checked.
 
+### Changing the plan in the chat
+
+Tell the chatbot when something in the plan is wrong, for example "Replacing ambulances is not the township's responsibility." It can remove or restore projects, correct their cost, township share or earliest year, and correct the yearly budget. The page then recalculates the ranking, schedule and costs, and rewrites the affected text. Each change is listed with an Undo button. Questions such as "What if we dropped the fire engine?" change nothing. The original report is kept, and changes apply only to that report. The chatbot cannot add projects.
+
 The website uses only these addresses on the agent service, and it holds no calculations or prompts. A Next.js website could replace it without changes to the agent service.
 
 | Request | Answer |
@@ -44,6 +48,7 @@ The website uses only these addresses on the agent service, and it holds no calc
 | `GET /reports/{id}/events` | Live progress |
 | `GET /reports/{id}/chat` | Earlier chat messages |
 | `POST /reports/{id}/chat` | Asks a question and streams the answer |
+| `DELETE /reports/{id}/changes/{change}` | Undoes one change to the plan |
 | `GET /health` | Service status, and whether it is in demo mode |
 
 ## Develop without Docker

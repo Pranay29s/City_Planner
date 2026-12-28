@@ -1,8 +1,9 @@
-"""The chatbot: a small graph that answers questions about one finished report, using four tools."""
+"""The chatbot: a small graph that answers questions about one finished report, using tools, and changes the plan when the person corrects it."""
 from __future__ import annotations
 
 import json
 import re
+from typing import Callable
 
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, SystemMessage
 from langchain_core.tools import tool
@@ -12,19 +13,26 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from .dataset import END_YEAR, LAST_YEAR, Dataset
 from .forecast import Assumptions, project, summary
 from .needs import show
+from .revision import ChangeError, Request, add, apply, effect, original_projects
 
 INSTRUCTIONS = """You answer questions about a 10-year infrastructure plan for a small American township. The person sees the report beside this chat.
 
 Answer from the report below and your tools. Use the tools for figures that are not in the report, and use what_if for any question that changes an assumption. Do not work out new figures yourself. Name the table or forecast a figure comes from.
+
+The person can correct the plan. When they say something in it is wrong for their township, or tell you to change it, call change_plan. For example, remove a project that is already done or is not the township's responsibility. The page beside this chat updates by itself. Put every project a correction covers in one call. Then say in one or two sentences what changed and what it does to the unfunded amount.
+
+A question is not a correction, even one about removing or delaying a project. Answer it with preview_change, which saves nothing. If you cannot tell which projects someone means, or whether they want the plan changed, ask before you change it.
+
+You cannot add projects, set scores or edit the town's data. Say so if asked. The report below is up to date, so trust it over earlier messages in this chat.
 
 If neither the report nor the tools cover a question, say the data has no answer. Decline requests unrelated to the township's planning in one sentence.
 
 Reply in plain words, in one to five sentences, without Markdown. The data is sample data for a prototype. Say so if someone wants to rely on it for a real decision."""
 
 
-def make_tools(ds: Dataset, report: dict) -> list:
+def make_tools(ds: Dataset, report: dict, original: dict, change: Callable[[Request], dict]) -> list:
     facts = [{**f, "area": s["title"]} for s in report["sectors"] for f in s["facts"]]
-    projects = report["plan"]["projects"]
+    current = {"report": report}  # Replaced when a change is saved, so later tools in the same answer see the new plan.
 
     @tool
     def lookup_metric(name: str) -> str:
@@ -49,6 +57,7 @@ def make_tools(ds: Dataset, report: dict) -> list:
     def explain_project(name: str) -> str:
         """Details of projects whose title contains these words: cost, years, score, funding and who is responsible."""
         words = re.findall(r"[a-z]+", name.lower())
+        projects = current["report"]["plan"]["projects"]
         found = [p for p in projects if all(w in p["title"].lower() for w in words)]
         return "\n".join(project_line(p) for p in found) or "No project matches. Projects: " + "; ".join(p["title"] for p in projects)
 
@@ -61,7 +70,27 @@ def make_tools(ds: Dataset, report: dict) -> list:
         base = report["outlook"]["middle"]
         return json.dumps({"2035 with the change": changed, "2035 without it": base, "difference": {k: changed[k] - base[k] for k in base}}) + " (source: population forecast, rerun)"
 
-    return [lookup_metric, read_forecast, explain_project, what_if]
+    @tool(args_schema=Request)
+    def preview_change(**request) -> str:
+        """Work out what a change to the plan would do, without saving it. Use it for questions such as 'what if we dropped this project?'"""
+        now = current["report"]
+        try:
+            changes = add(now.get("changes", []), Request(**request), original_projects(original))
+        except ChangeError as e:
+            return str(e)
+        return "Nothing was saved. Effect: " + json.dumps(effect(now["plan"], apply(changes, original_projects(original), ds)[1]))
+
+    @tool(args_schema=Request)
+    def change_plan(**request) -> str:
+        """Change the plan and save it. Only for a correction the person stated or a change they asked for, never for a question."""
+        before = current["report"]["plan"]
+        try:
+            current["report"] = change(Request(**request))
+        except ChangeError as e:
+            return str(e)
+        return "Saved. Effect: " + json.dumps(effect(before, current["report"]["plan"]))
+
+    return [lookup_metric, read_forecast, explain_project, what_if, preview_change, change_plan]
 
 
 def project_line(p: dict) -> str:
@@ -73,12 +102,38 @@ def report_context(report: dict) -> str:
     return json.dumps({"place": report["place"]["name"], "overview": report["overview"], "population": {k: report["outlook"][k] for k in ("now", "low", "middle", "high")},
                        "areas": [{"area": s["title"], "headline": s["headline"], "explanation": s["explanation"], "facts": [f"{f['label']}: {f['text']} ({f['source']})" for f in s["facts"]],
                                   "actions": s["actions"], "confidence": s["confidence"]} for s in report["sectors"]],
-                       "projects": [project_line(p) for p in report["plan"]["projects"]], "totals": report["plan"]["totals"], "data issues": report["issues"]})
+                       "projects": [project_line(p) for p in report["plan"]["projects"]], "totals": report["plan"]["totals"],
+                       "changes the person made": [f"{c['text']}. Reason: {c['reason'] or 'none given'}" for c in report.get("changes", [])], "data issues": report["issues"]})
 
 
-def demo_answer(question: str, tools: list, report: dict) -> str:
+CORRECTION = re.compile(r"\b(?:remove|drop|delete|restore|put back|bring back|take (?:out|off))\b|\b(?:not|isn't|aren't)\b.*\brespons|\balready (?:done|replaced|fixed|repaired|paid|have)|\b(?:don't|do not) need\b")
+QUESTION = re.compile(r"\?|^\s*(?:what|why|how|should|could|would|can|do|does|is|are|if)\b(?! not\b)")
+COMMON = set("a and as at of the their they to in end life so can stay new more zone replace replacing repair repairing rebuild renew add poor failing worn out wear township".split())
+
+
+def demo_correction(question: str, original: dict, change_plan) -> str | None:
+    """Demo mode: find one project by the words in its title, and remove or restore it."""
+    q = question.lower()
+    if not CORRECTION.search(q) or QUESTION.search(q):
+        return None
+    words = {w.rstrip("s") for w in re.findall(r"[a-z]+", q)}
+    overlap = {p["title"]: len(words & {w.rstrip("s") for w in re.findall(r"[a-z]+", p["title"].lower()) if w not in COMMON}) for p in original_projects(original)}
+    best = [t for t, n in overlap.items() if n and n == max(overlap.values())]
+    if len(best) != 1:
+        return "Which project do you mean? " + "; ".join(best or overlap) + "."
+    restore = re.search(r"restore|put back|bring back", q)
+    result = change_plan.invoke({"kind": "restore" if restore else "remove", "projects": best, "reason": question[:300]})
+    if not result.startswith("Saved"):
+        return result
+    now = json.loads(result.split("Effect: ")[1])
+    return f"{'Put back' if restore else 'Removed'}: {best[0]}. The unfunded amount goes from {now['before']['not funded']} to {now['after']['not funded']}. The page is up to date, and you can undo changes there."
+
+
+def demo_answer(question: str, tools: list, report: dict, original: dict) -> str:
     """Demo mode: match the question to a tool by keywords."""
-    lookup, forecast, explain, what_if = tools
+    what_if, change_plan = tools[3], tools[5]
+    if done := demo_correction(question, original, change_plan):
+        return done
     q = question.lower()
     if homes := re.search(r"([\d,]+)\s+(?:new\s+|more\s+|extra\s+)?(?:homes|houses|units)", q):
         year = re.search(r"\b(20[23]\d)\b", q)
@@ -104,16 +159,27 @@ def demo_answer(question: str, tools: list, report: dict) -> str:
     return "The sample data has no answer to that. You can ask about population, schools, water and flooding, roads, safety, housing, the budget, or what happens if new homes are built."
 
 
-def build(ds: Dataset, report: dict, checkpointer, model=None):
-    """Without a model, the graph answers in demo mode."""
-    tools = make_tools(ds, report)
+def without_old_thinking(messages: list) -> list:
+    """Leave Claude's thinking out of earlier answers.
+
+    Claude rejects thinking that was written under a different system prompt, and ours holds the current plan, which changes.
+    Thinking since the last question stays, because the prompt is fixed while one question is answered.
+    """
+    last = max(i for i, m in enumerate(messages) if m.type == "human")
+    return [m.model_copy(update={"content": [b for b in m.content if not (isinstance(b, dict) and b.get("type") in ("thinking", "redacted_thinking"))]})
+            if i < last and m.type == "ai" and isinstance(m.content, list) else m for i, m in enumerate(messages)]
+
+
+def build(ds: Dataset, report: dict, checkpointer, model=None, *, original: dict, change: Callable[[Request], dict]):
+    """Build the graph for one question. `change` saves a change and returns the new report. Without a model, answers use demo mode."""
+    tools = make_tools(ds, report, original, change)
     system = SystemMessage(f"{INSTRUCTIONS}\n\n<report>\n{report_context(report)}\n</report>")
     bound = model.bind_tools(tools) if model else None
 
     def agent(state: MessagesState):
         if bound is None:
-            return {"messages": [AIMessage(demo_answer(state["messages"][-1].text, tools, report))]}
-        return {"messages": [bound.invoke([system, *state["messages"]], cache_control={"type": "ephemeral"})]}
+            return {"messages": [AIMessage(demo_answer(state["messages"][-1].text, tools, report, original))]}
+        return {"messages": [bound.invoke([system, *without_old_thinking(state["messages"])], cache_control={"type": "ephemeral"})]}
 
     g = StateGraph(MessagesState)
     g.add_node("agent", agent)
@@ -125,21 +191,27 @@ def build(ds: Dataset, report: dict, checkpointer, model=None):
 
 
 def stream_answer(graph, thread_id: str, question: str):
-    """Yield the answer in pieces."""
+    """Yield (kind, text) pairs. Kind is "token" for a piece of the answer, or "status" while the plan is being changed."""
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 20}
     said, spaced, stop = False, True, None
     for message, meta in graph.stream({"messages": [HumanMessage(question)]}, config, stream_mode="messages"):
         if meta.get("langgraph_node") != "agent":
             spaced = False  # A tool ran. Keep text before and after it apart.
             continue
+        if any(c.get("name") == "change_plan" for c in getattr(message, "tool_call_chunks", [])):
+            yield "status", "Updating the plan…"
         stop = message.response_metadata.get("stop_reason") or stop
         if message.text and isinstance(message, (AIMessage, AIMessageChunk)):
-            yield message.text if spaced or not said else " " + message.text
+            yield "token", message.text if spaced or not said else " " + message.text
             said = spaced = True
     if stop == "refusal":
-        yield " I can't help with that question." if said else "I can't help with that question."
+        yield "token", " I can't help with that question." if said else "I can't help with that question."
     elif not said:
-        yield "I could not produce an answer. Please try rephrasing the question."
+        yield "token", "I could not produce an answer. Please try rephrasing the question."
+
+
+def answer_text(graph, thread_id: str, question: str) -> str:
+    return "".join(text for kind, text in stream_answer(graph, thread_id, question) if kind == "token")
 
 
 def history(graph, thread_id: str) -> list[dict]:

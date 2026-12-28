@@ -14,7 +14,9 @@ Use plain words, short sentences and an even tone. Do not use headings, bullet m
 
 Every figure must come from the data you are given, written the way it appears there. Do not calculate, round, combine or estimate new figures. If the data does not say something, leave it out.
 
-Say which body is responsible when it is not the township. Treat the figures as a planning guide, not an engineering study. The data is sample data for a prototype, so do not present it as a real assessment of the township."""
+Say which body is responsible when it is not the township. Treat the figures as a planning guide, not an engineering study. The data is sample data for a prototype, so do not present it as a real assessment of the township.
+
+The data may list corrections from the township. Treat them as settled: write about the plan as it now stands, and do not recommend work they removed."""
 
 
 class SectorText(BaseModel):

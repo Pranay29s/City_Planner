@@ -7,12 +7,28 @@
 <main>
   <p class="place" th:text="|${r.place.county}, ${r.place.state}|"></p>
   <h1 th:text="|${r.place.name}, 2026 to 2035|"></h1>
-  <p class="lead" th:text="${r.overview}"></p>
+  <p class="lead" id="overview" aria-live="polite" th:text="${r.overview}"></p>
   <p class="note" th:if="${r.demo}">Demo mode: no Claude API key is set, so the wording comes from templates. The figures are calculated the same way.</p>
   <p class="note" th:if="${!r.demo and !r.templateSections.isEmpty()}" th:text="|Claude was not available for some sections (${#strings.listJoin(r.templateSections, ', ')}), so they use standard wording.|"></p>
 
-  <section aria-labelledby="first">
+  <section id="changes" class="changes" th:classappend="${#lists.isEmpty(r.changes)} ? 'none'" aria-labelledby="changes-title">
+    <th:block th:unless="${#lists.isEmpty(r.changes)}">
+      <h2 id="changes-title">Changes you made</h2>
+      <p>The township's cost was <span th:text="${@format.money(r.originalTotals.townshipCost)}"></span> and is now <strong th:text="${@format.money(r.plan.totals.townshipCost)}"></strong>. The amount without funding was <span th:text="${@format.money(r.originalTotals.gap)}"></span> and is now <strong th:text="${@format.money(r.plan.totals.gap)}"></strong>.</p>
+      <ul>
+        <li th:each="c : ${r.changes}">
+          <div><strong th:text="${c.text}"></strong><span th:unless="${#strings.isEmpty(c.reason)}" th:text="|Reason: ${c.reason}|"></span></div>
+          <form th:attr="hx-post=@{/reports/{id}/changes/{change}/undo(id=${id},change=${c.id})}" hx-swap="none" hx-select-oob="#overview,#changes,#priorities,#needs,#plan,#sources" hx-disabled-elt="find button">
+            <button class="quiet" th:attr="aria-label=|Undo: ${c.text}|"><span class="idle">Undo</span><span class="busy">Updating…</span></button>
+          </form>
+        </li>
+      </ul>
+    </th:block>
+  </section>
+
+  <section id="priorities" aria-labelledby="first">
     <h2 id="first">Top priorities</h2>
+    <p th:if="${r.priorities.isEmpty()}">No project in the plan has funding.</p>
     <ol class="priorities">
       <li th:each="p : ${r.priorities}">
         <div class="what"><strong th:text="${p.title}"></strong><span th:text="${p.reason}"></span></div>
@@ -33,14 +49,14 @@
     </table>
   </section>
 
-  <section aria-labelledby="needs">
-    <h2 id="needs">Needs by area</h2>
+  <section id="needs" aria-labelledby="needs-title">
+    <h2 id="needs-title">Needs by area</h2>
     <article class="area" th:each="s : ${r.sectors}">
       <h3 th:text="${s.title}"></h3>
       <p class="headline" th:text="${s.headline}"></p>
       <p th:text="${s.explanation}"></p>
       <ul th:unless="${s.actions.isEmpty()}"><li th:each="a : ${s.actions}" th:text="${a}"></li></ul>
-      <details>
+      <details th:id="|figures-${s.sector}|">
         <summary>Figures and sources</summary>
         <table class="plain facts">
           <thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
@@ -50,8 +66,8 @@
     </article>
   </section>
 
-  <section aria-labelledby="plan">
-    <h2 id="plan">Ten-year plan</h2>
+  <section id="plan" aria-labelledby="plan-title">
+    <h2 id="plan-title">Ten-year plan</h2>
     <p>The capital budget through 2035 is <strong th:text="${@format.money(r.plan.totals.budget)}"></strong>. All projects would cost the township <strong th:text="${@format.money(r.plan.totals.townshipCost)}"></strong>, so <strong th:text="${@format.money(r.plan.totals.gap)}"></strong> has no funding yet.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Funded projects by year">
       <table class="timeline">
@@ -76,8 +92,8 @@
     </div>
   </section>
 
-  <section aria-labelledby="sources">
-    <h2 id="sources">Sources and confidence</h2>
+  <section id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources and confidence</h2>
     <table class="plain">
       <thead><tr><th scope="col">Area</th><th scope="col">Confidence</th><th scope="col">Why</th></tr></thead>
       <tbody><tr th:each="s : ${r.sectors}"><th scope="row" th:text="${s.title}"></th><td th:text="${#strings.capitalize(s.confidence)}"></td><td th:text="${s.issues.isEmpty()} ? 'No problems found in the data' : ${#strings.listJoin(s.issues, ' ')}"></td></tr></tbody>
@@ -93,6 +109,7 @@
     <div class="msg" th:each="m : ${messages}" th:classappend="${m.role}" th:text="${m.text}"></div>
     <div class="suggest" th:if="${messages.isEmpty()}"><button type="button" th:each="s : ${suggestions}" th:text="${s}"></button></div>
   </div>
+  <p class="hint">You can also correct the plan here. For example: “Replacing ambulances is not the township’s responsibility.”</p>
   <form id="ask" th:attr="hx-post=@{/reports/{id}/chat(id=${id})}" hx-target="#messages" hx-swap="beforeend">
     <label for="question">Your question</label>
     <textarea id="question" name="question" rows="2" maxlength="2000" required></textarea>

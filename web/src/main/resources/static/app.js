@@ -27,6 +27,11 @@ if (form) {
   toEnd();
 }
 
+// The page is updated in place after the chat changes the plan. Keep the tables open that the reader had open.
+let open = [];
+document.addEventListener("htmx:beforeSwap", () => { open = [...document.querySelectorAll("details[open]")].map((d) => d.id); });
+document.addEventListener("htmx:oobAfterSwap", () => open.forEach((id) => document.getElementById(id)?.setAttribute("open", "")));
+
 const canvas = document.getElementById("population");
 if (canvas) {
   const d = JSON.parse(canvas.dataset.chart);

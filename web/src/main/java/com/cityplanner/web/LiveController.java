@@ -72,10 +72,16 @@ class LiveController {
                 return;
             }
             try {
-                agent.ask(id, question, (event, data) -> event.equals("end") || send(emitter, "token", piece(data.path("text").asString())));
+                agent.ask(id, question, (event, data) -> switch (event) {
+                    case "end" -> true;
+                    case "status" -> send(emitter, "status", HtmlUtils.htmlEscape(data.path("text").asString()));
+                    case "changed" -> send(emitter, "status", "") && send(emitter, "changed", "");
+                    default -> send(emitter, "token", piece(data.path("text").asString()));
+                });
             } catch (AgentClient.Unavailable | AgentClient.NotFound e) {
                 send(emitter, "token", piece("The chatbot is not available right now. Please try again."));
             }
+            send(emitter, "status", "");
             send(emitter, "end", "");
         });
     }

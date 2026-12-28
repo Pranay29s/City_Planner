@@ -66,7 +66,7 @@ summary { cursor: pointer; color: var(--accent-dark); font-weight: 600; padding:
 .scroll table { min-width: 42rem; }
 .timeline .y { width: 2.3rem; padding: .5rem 0; text-align: center; border-left: 1px solid var(--rule); }
 .timeline .on { background: var(--accent); }
-#plan ~ h3 { margin: 2rem 0 .5rem; }
+#plan h3 { margin: 2rem 0 .5rem; }
 
 .chat { position: sticky; top: 0; height: calc(100dvh - 3.3rem); display: flex; flex-direction: column; background: var(--wash); border-left: 1px solid var(--rule); padding: 1.5rem 1.2rem 1.2rem; }
 .chat h2 { font-size: 1.15rem; margin-bottom: .75rem; }
@@ -74,7 +74,20 @@ summary { cursor: pointer; color: var(--accent-dark); font-weight: 600; padding:
 .msg { max-width: 92%; padding: .6rem .8rem; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; }
 .msg.user { align-self: flex-end; background: var(--ink); color: #fff; }
 .msg.assistant { align-self: flex-start; background: #fff; border: 1px solid var(--rule); }
-.msg.assistant:empty::after { content: "Working on it…"; color: var(--muted); }
+.answer:empty + .status:empty::after { content: "Working on it…"; color: var(--muted); }
+.status { color: var(--muted); }
+.hint { font-size: .85rem; color: var(--muted); margin: .5rem 0; }
+.report main > .changes { margin-top: 1.5rem; background: var(--wash); border-radius: 6px; padding: 1rem 1.2rem; }
+.report main > .changes.none { display: none; }
+.changes h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+.changes ul { list-style: none; margin: 0; padding: 0; }
+.changes li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--rule); }
+.changes li strong, .changes li div span { display: block; }
+.changes li div span { color: var(--muted); font-size: .95rem; }
+.quiet { background: #fff; color: var(--accent-dark); border: 1px solid var(--band-line); padding: .4rem .9rem; }
+.quiet:hover { background: #fff; border-color: var(--accent-dark); }
+.quiet .busy, .htmx-request .idle { display: none; }
+.htmx-request .busy { display: inline; }
 .suggest { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 .suggest button { background: #fff; color: var(--accent-dark); border: 1px solid var(--band-line); font-weight: 500; font-size: .95rem; text-align: left; }
 .suggest button:hover { border-color: var(--accent-dark); }

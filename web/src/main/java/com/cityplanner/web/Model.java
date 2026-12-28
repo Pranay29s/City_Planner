@@ -21,7 +21,10 @@ final class Model {
 
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record Body(Place place, String overview, List<Project> priorities, Outlook outlook, Plan plan, List<Sector> sectors,
-                       List<String> issues, int removedClaims, List<String> templateSections, boolean demo) {}
+                       List<String> issues, int removedClaims, List<String> templateSections, boolean demo, List<Change> changes, Totals originalTotals) {}
+
+    /** Something the person changed in the plan through the chat. */
+    public record Change(String id, String text, String reason) {}
 
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record Project(int rank, String title, String sector, double score, double cost, double townshipShare, String body,

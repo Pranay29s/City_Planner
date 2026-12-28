@@ -6,6 +6,7 @@ import json
 import logging
 import threading
 import uuid
+from collections import defaultdict
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
@@ -15,7 +16,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field
 
-from . import chat, config, dataset, db, graph, places
+from . import chat, config, dataset, db, graph, places, revision
 from .writer import ClaudeWriter, TemplateWriter, chat_model
 
 log = logging.getLogger(__name__)
@@ -29,7 +30,10 @@ async def lifespan(app: FastAPI):
         saver = PostgresSaver(saver_pool)
         await asyncio.to_thread(saver.setup)
         app.state.pool, app.state.saver = pool, saver
-        app.state.graph = graph.build(lambda place_id: load(pool, place_id), ClaudeWriter() if config.has_claude() else TemplateWriter(), saver)
+        writer = ClaudeWriter() if config.has_claude() else TemplateWriter()
+        app.state.graph = graph.build(lambda place_id: load(pool, place_id), writer, saver)
+        app.state.revise = graph.reviser(lambda place_id: load(pool, place_id), writer)
+        app.state.locks = defaultdict(threading.Lock)  # One per report, so two changes cannot overwrite each other.
         for report_id, place_id in db.unfinished_reports(pool):  # Carry on with reports a restart interrupted.
             start(app, report_id, place_id)
         yield
@@ -113,7 +117,9 @@ def find(request: Request, report_id: uuid.UUID) -> dict:
 
 @app.get("/reports/{report_id}")
 def read_report(report_id: uuid.UUID, request: Request):
-    return find(request, report_id)
+    report = find(request, report_id)
+    del report["original"]
+    return report
 
 
 @app.get("/reports/{report_id}/events")
@@ -135,28 +141,64 @@ async def report_events(report_id: uuid.UUID, request: Request):
     return stream(follow())
 
 
-def chat_graph(request: Request, report: dict):
+def finished(request: Request, report_id: uuid.UUID) -> dict:
+    report = find(request, report_id)
     if report["status"] != "done":
         raise HTTPException(409, "The report is not finished yet.")
+    return report
+
+
+def change_report(app: FastAPI, report_id: str, edit) -> dict:
+    """Save the changes that `edit` returns, and return the new report. Nothing is saved if a step fails."""
+    with app.state.locks[report_id]:
+        report = db.get_report(app.state.pool, report_id)
+        changes = edit(report["body"].get("changes", []), revision.original_projects(report["original"]))
+        body = app.state.revise(report["original"], changes)
+        db.save_revision(app.state.pool, report_id, body if changes else None)
+        return body
+
+
+@app.delete("/reports/{report_id}/changes/{change_id}", status_code=204)
+def undo_change(report_id: uuid.UUID, change_id: str, request: Request):
+    finished(request, report_id)
+    change_report(request.app, str(report_id), lambda changes, _: [c for c in changes if c["id"] != change_id])
+
+
+def chat_graph(request: Request, report: dict, on_change=lambda: None):
     state = request.app.state
-    return chat.build(load(state.pool, report["place_id"]), report["body"], state.saver, chat_model() if config.has_claude() else None)
+
+    def change(wanted: revision.Request) -> dict:
+        body = change_report(request.app, report["report_id"], lambda changes, projects: revision.add(changes, wanted, projects))
+        on_change()
+        return body
+    return chat.build(load(state.pool, report["place_id"]), report["body"], state.saver, chat_model() if config.has_claude() else None, original=report["original"], change=change)
 
 
 @app.get("/reports/{report_id}/chat")
 def chat_history(report_id: uuid.UUID, request: Request):
-    return {"messages": chat.history(chat_graph(request, find(request, report_id)), f"chat-{report_id}")}
+    return {"messages": chat.history(chat_graph(request, finished(request, report_id)), f"chat-{report_id}")}
 
 
 @app.post("/reports/{report_id}/chat")
 def ask(report_id: uuid.UUID, body: Question, request: Request):
-    g = chat_graph(request, find(request, report_id))
+    changed = threading.Event()
+    g = chat_graph(request, finished(request, report_id), changed.set)
+
+    def news():
+        """Tell the page once after each saved change."""
+        if changed.is_set():
+            changed.clear()
+            yield event("changed", {})
 
     def answer():
         try:
-            for piece in chat.stream_answer(g, f"chat-{report_id}", body.question):
-                yield event("token", {"text": piece})
+            for kind, text in chat.stream_answer(g, f"chat-{report_id}", body.question):
+                yield from news()
+                yield event(kind, {"text": text})
+            yield from news()
             yield event("end", {})
         except Exception:
             log.exception("Chat failed for report %s", report_id)
+            yield from news()
             yield event("error", {"text": "The chatbot is not available right now. Please try again."})
     return stream(answer())

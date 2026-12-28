@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import logging
 import operator
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
 from typing import Annotated, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
-from . import forecast, needs, ranking, verify
+from . import forecast, needs, ranking, revision, verify
 from .dataset import LAST_YEAR, Dataset
 from .needs import SECTORS, Project, show
 from .writer import TemplateWriter
@@ -26,6 +28,7 @@ class State(TypedDict, total=False):
     texts: Annotated[dict, operator.or_]
     fallbacks: Annotated[list[str], operator.add]
     plan: dict
+    changes: list[dict]
     problems: dict[str, list[str]]
     rewrites: int
     removed: int
@@ -51,13 +54,23 @@ def summary_data(state: State) -> dict:
     }
 
 
+def corrections(state: State, sector: str | None = None) -> dict:
+    found = [f"{c['text']}. Reason given: {c['reason'] or 'none'}" for c in state.get("changes", []) if sector in (None, c.get("sector"))]
+    return {"corrections from the township": found} if found else {}
+
+
 def writer_facts(n: dict) -> dict:
     """What the writer sees: the text of each figure, not the raw values."""
     return {"sector": n["sector"], "title": n["title"], "facts": [{"label": f["label"], "text": f["text"], "source": f["source"]} for f in n["facts"]], "actions": n["actions"], "issues": n["issues"],
             "projects": [{"title": p["title"], "cost": show(p["cost"], "dollars"), "responsible": p["body"]} for p in n["projects"]]}
 
 
-def build(load: Callable[[str], Dataset], writer, checkpointer=None):
+def writer_input(state: State, kind: str) -> dict:
+    return summary_data(state) | corrections(state) if kind == "summary" else writer_facts(state["needs"][kind]) | corrections(state, kind)
+
+
+def build(load: Callable[[str], Dataset], writer, checkpointer=None, revise: bool = False):
+    """The graph for a new report or, with `revise`, for applying changes to a finished one."""
     backup = TemplateWriter()
 
     def write_text(kind: str, data: dict, feedback: list[str]) -> tuple[dict, list[str]]:
@@ -92,17 +105,24 @@ def build(load: Callable[[str], Dataset], writer, checkpointer=None):
         ds = load(state["place"]["place_id"])
         return {"plan": ranking.plan([Project(**p) for s in SECTORS for p in state["needs"][s]["projects"]], ds)}
 
+    def apply_changes(state: State):
+        """Recalculate the plan, and ask for new text only where a change matters."""
+        changes = state["changes"]
+        kept, plan = revision.apply(changes, [p for s in SECTORS for p in state["needs"][s]["projects"]], load(state["place"]["place_id"]))
+        found = {s: {**n, "projects": [asdict(p) for p in kept if p.sector == s], "actions": revision.remaining_actions(n["actions"], kept)} for s, n in state["needs"].items()}
+        touched = {c["sector"] for c in changes if "sector" in c}
+        return {"needs": found, "plan": plan, "problems": {k: [] for k in ["summary", *sorted(touched)]}, "rewrites": -1, "removed": 0}  # The first write is not a rewrite.
+
     def write(state: State):
         """First pass writes the summary. Later passes rewrite only the pieces that failed the check."""
         problems = state.get("problems") or {"summary": []}
-        texts, failed = {}, []
-        for kind, feedback in problems.items():
-            texts[kind], f = write_text(kind, summary_data(state) if kind == "summary" else writer_facts(state["needs"][kind]), feedback)
-            failed += f
+        with ThreadPoolExecutor(len(problems)) as pool:
+            written = dict(zip(problems, pool.map(lambda kind: write_text(kind, writer_input(state, kind), problems[kind]), problems)))
+        texts, failed = {k: text for k, (text, _) in written.items()}, [f for _, fs in written.values() for f in fs]
         return {"texts": texts, "fallbacks": failed, "rewrites": state["rewrites"] + (1 if state.get("problems") else 0)}
 
     def sources(state: State, kind: str) -> set[str]:
-        return verify.allowed_figures(summary_data(state) if kind == "summary" else writer_facts(state["needs"][kind]))
+        return verify.allowed_figures(writer_input(state, kind))
 
     def check(state: State):
         problems = {}
@@ -122,7 +142,7 @@ def build(load: Callable[[str], Dataset], writer, checkpointer=None):
             for key, value in texts[kind].items():
                 cleaned = [verify.drop_unmatched(v, allowed) for v in (value if isinstance(value, list) else [value])]
                 if not all(cleaned):  # Nothing left of a piece, so use the template's wording for it.
-                    spare = spare or (backup.summary(summary_data(state), []) if kind == "summary" else backup.sector(writer_facts(state["needs"][kind]), []))
+                    spare = spare or getattr(backup, "summary" if kind == "summary" else "sector")(writer_input(state, kind), [])
                     fill = spare[key] if isinstance(value, list) else [spare[key]]
                     cleaned = [c or b for c, b in zip(cleaned, fill)]
                 texts[kind][key] = cleaned if isinstance(value, list) else cleaned[0]
@@ -132,9 +152,19 @@ def build(load: Callable[[str], Dataset], writer, checkpointer=None):
         return {"removed": removed, "report": {
             "place": state["place"], "overview": texts["summary"]["overview"], "priorities": top, "outlook": state["outlook"], "plan": state["plan"],
             "sectors": [{**state["needs"][s], **texts[s]} for s in SECTORS], "issues": state["issues"], "removed_claims": removed,
+            "changes": state.get("changes", []),
             "template_sections": sorted(set(state["fallbacks"])), "demo": isinstance(writer, TemplateWriter)}}
 
     g = StateGraph(State)
+    g.add_edge("write", "check")
+    g.add_conditional_edges("check", after_check, ["write", "save"])
+    g.add_edge("save", END)
+    if revise:
+        for name, node in [("apply_changes", apply_changes), ("write", write), ("check", check), ("save", save)]:
+            g.add_node(name, node)
+        g.add_edge(START, "apply_changes")
+        g.add_edge("apply_changes", "write")
+        return g.compile()
     for name, node in [("load", load_data), ("forecast", forecast_population), ("analyse", analyse), ("rank", rank), ("write", write), ("check", check), ("save", save)]:
         g.add_node(name, node)
     g.add_edge(START, "load")
@@ -142,10 +172,26 @@ def build(load: Callable[[str], Dataset], writer, checkpointer=None):
     g.add_conditional_edges("forecast", fan_out, ["analyse"])
     g.add_edge("analyse", "rank")
     g.add_edge("rank", "write")
-    g.add_edge("write", "check")
-    g.add_conditional_edges("check", after_check, ["write", "save"])
-    g.add_edge("save", END)
     return g.compile(checkpointer=checkpointer)
+
+
+def reviser(load: Callable[[str], Dataset], writer) -> Callable[[dict, list[dict]], dict]:
+    """Return a function that applies a list of changes to an original report and gives back the new report."""
+    g = build(load, writer, revise=True)
+
+    def revise(original: dict, changes: list[dict]) -> dict:
+        if not changes:
+            return original
+        touched = {c.get("sector", "summary") for c in changes} | {"summary"}
+        text = ("headline", "explanation")
+        templates = [*SECTORS, "summary"] if original["demo"] else original["template_sections"]
+        report = g.invoke({
+            "place": original["place"], "issues": original["issues"], "outlook": original["outlook"], "changes": changes,
+            "needs": {s["sector"]: {k: v for k, v in s.items() if k not in text} for s in original["sectors"]},
+            "texts": {s["sector"]: {k: s[k] for k in text} for s in original["sectors"]},
+            "fallbacks": [s for s in templates if s not in touched]})["report"]
+        return {**report, "removed_claims": report["removed_claims"] + original["removed_claims"], "original_totals": original["plan"]["totals"]}
+    return revise
 
 
 def describe(node: str, update: dict) -> tuple[str, str]:
