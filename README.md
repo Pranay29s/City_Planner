@@ -6,9 +6,9 @@ Small towns must decide which water mains, roads, vehicles and buildings to pay 
 
 ![The results page after a correction in the chat removed the ambulance project](docs/images/chat-changes-plan.png)
 
-*Someone tells the chatbot that ambulances are not the township's responsibility. The ranking, costs and summary update without a page reload, and the change can be undone.*
+*The app running with Claude. Someone tells the chatbot that ambulances are not the township's responsibility. The ranking, costs and summary update without a page reload, and the change can be undone.*
 
-> **Prototype:** it covers one place, Chester Township in Delaware County, Pennsylvania. The 2010 and 2020 population totals match the census. All other data is synthetic, so the results are not real advice. The screenshots use demo mode, which needs no API key.
+> **Prototype:** it covers one place, Chester Township in Delaware County, Pennsylvania. The 2010 and 2020 population totals match the census. All other data is synthetic, so the results are not real advice.
 
 ## What it does
 
