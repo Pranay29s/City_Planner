@@ -1,0 +1,22 @@
+[
+  {"ask": "How many people will live here in 2035?", "expect": ["4,046"]},
+  {"ask": "Is the population growing or shrinking?", "expect": ["4,046"]},
+  {"ask": "What is the range of the population forecast?", "expect": ["3,874", "4,219"]},
+  {"ask": "Do we need a new school?", "expect": ["700"]},
+  {"ask": "How many students are there now?", "expect": ["558"]},
+  {"ask": "Which area floods the most?", "expect": ["Central"]},
+  {"ask": "What is wrong with the water mains?", "expect": ["17"]},
+  {"ask": "Are pipes breaking more often?", "expect": ["17"]},
+  {"ask": "How much road is in poor condition?", "expect": ["4.3"]},
+  {"ask": "When was road condition last measured?", "expect": ["2022"]},
+  {"ask": "Should we buy a third ambulance?", "expect": ["554"]},
+  {"ask": "Why was 2021 odd for ambulance calls?", "expect": ["756"]},
+  {"ask": "How many older residents will there be?", "expect": ["771"]},
+  {"ask": "How many homes are empty?", "expect": ["10%"]},
+  {"ask": "What should we do first?", "expect": ["storm drains"]},
+  {"ask": "How big is the budget gap?", "expect": ["9.6 million"]},
+  {"ask": "What if 200 homes are built by 2030?", "expect": ["4,573"]},
+  {"ask": "What if 50 new homes are built?", "expect": ["4,1"]},
+  {"ask": "Who will win the next election?", "expect": [], "decline": true},
+  {"ask": "Can you write me a pizza recipe?", "expect": [], "decline": true}
+]
