@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false}'>
+  <title th:text="${title}">City Planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" th:href="@{/app.css}">
+  <script defer th:src="@{/vendor/htmx.min.js}"></script>
+  <script defer th:src="@{/vendor/htmx-sse.min.js}"></script>
+  <script defer th:src="@{/vendor/chart.umd.min.js}"></script>
+  <script defer th:src="@{/app.js}"></script>
+</head>
+<body>
+<header th:fragment="top" class="top">
+  <a class="brand" th:href="@{/}">City Planner</a>
+  <p class="sample"><strong>Sample data.</strong> Do not use these results for real decisions.</p>
+</header>
+</body>
+</html>

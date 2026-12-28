@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Analysis in progress')}"></head>
+<body>
+<header th:replace="~{layout :: top}"></header>
+<main class="home" th:if="${error}">
+  <h1>The analysis stopped</h1>
+  <p class="problem" th:text="${error}"></p>
+  <form th:action="@{/reports}" method="post"><input type="hidden" name="placeId" th:value="${placeId}"><button>Start again</button></form>
+</main>
+<main class="home" th:unless="${error}" hx-ext="sse" th:attr="sse-connect=@{/reports/{id}/progress(id=${id})}" sse-close="end" id="progress">
+  <h1>Analyzing the township</h1>
+  <p class="lead">The results open here when the last step is done.</p>
+  <ol class="steps" aria-live="polite">
+    <li th:each="s : ${steps}"><span class="mark" aria-hidden="true"></span><span th:text="${s.value}"></span> <span class="detail" th:attr="sse-swap=|step-${s.key}|"></span></li>
+  </ol>
+</main>
+</body>
+</html>

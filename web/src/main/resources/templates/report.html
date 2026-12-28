@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(|${r.place.name} plan|)}"></head>
+<body>
+<header th:replace="~{layout :: top}"></header>
+<div class="report">
+<main>
+  <p class="place" th:text="|${r.place.county}, ${r.place.state}|"></p>
+  <h1 th:text="|${r.place.name}, 2026 to 2035|"></h1>
+  <p class="lead" th:text="${r.overview}"></p>
+  <p class="note" th:if="${r.demo}">Demo mode: no Claude API key is set, so the wording comes from templates. The figures are calculated the same way.</p>
+  <p class="note" th:if="${!r.demo and !r.templateSections.isEmpty()}" th:text="|Claude was not available for some sections (${#strings.listJoin(r.templateSections, ', ')}), so they use standard wording.|"></p>
+
+  <section aria-labelledby="first">
+    <h2 id="first">Top priorities</h2>
+    <ol class="priorities">
+      <li th:each="p : ${r.priorities}">
+        <div class="what"><strong th:text="${p.title}"></strong><span th:text="${p.reason}"></span></div>
+        <div class="when"><strong th:text="${@format.years(p.start, p.finish)}"></strong><span th:text="${@format.money(p.townshipShare)}"></span></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="people">
+    <h2 id="people">Population outlook</h2>
+    <div class="chart"><canvas id="population" role="img" th:data-chart="${chart}" aria-label="Line chart of residents since 2010 and the low, middle and high forecasts to 2035. The table below gives the figures."></canvas></div>
+    <table class="plain">
+      <thead><tr><th scope="col">Residents</th><th scope="col">2025</th><th scope="col">2035 low</th><th scope="col">2035 middle</th><th scope="col">2035 high</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Everyone</th><td th:each="s : ${ {r.outlook.now, r.outlook.low, r.outlook.middle, r.outlook.high} }" th:text="${@format.count(s.population)}"></td></tr>
+        <tr><th scope="row">Aged 65 and over</th><td th:each="s : ${ {r.outlook.now, r.outlook.low, r.outlook.middle, r.outlook.high} }" th:text="${@format.count(s.seniors)}"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="needs">
+    <h2 id="needs">Needs by area</h2>
+    <article class="area" th:each="s : ${r.sectors}">
+      <h3 th:text="${s.title}"></h3>
+      <p class="headline" th:text="${s.headline}"></p>
+      <p th:text="${s.explanation}"></p>
+      <ul th:unless="${s.actions.isEmpty()}"><li th:each="a : ${s.actions}" th:text="${a}"></li></ul>
+      <details>
+        <summary>Figures and sources</summary>
+        <table class="plain facts">
+          <thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+          <tbody><tr th:each="f : ${s.facts}"><th scope="row" th:text="${f.label}"></th><td th:text="${f.text}"></td><td><code th:text="${f.source}"></code></td></tr></tbody>
+        </table>
+      </details>
+    </article>
+  </section>
+
+  <section aria-labelledby="plan">
+    <h2 id="plan">Ten-year plan</h2>
+    <p>The capital budget through 2035 is <strong th:text="${@format.money(r.plan.totals.budget)}"></strong>. All projects would cost the township <strong th:text="${@format.money(r.plan.totals.townshipCost)}"></strong>, so <strong th:text="${@format.money(r.plan.totals.gap)}"></strong> has no funding yet.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Funded projects by year">
+      <table class="timeline">
+        <thead><tr><th scope="col">Funded project</th><th scope="col">Township cost</th><th scope="col" class="y" th:each="y : ${years}" th:text="|’${#strings.substring(y.toString(), 2)}|"></th></tr></thead>
+        <tbody>
+          <tr th:each="p : ${funded}">
+            <th scope="row"><span th:text="${p.title}"></span><small th:text="|${p.body}, ${@format.years(p.start, p.finish)}|"></small></th>
+            <td th:text="${@format.money(p.townshipShare)}"></td>
+            <td class="y" th:each="y : ${years}" th:classappend="${y >= p.start and y <= p.finish} ? 'on'"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Not funded</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Projects without funding">
+      <table class="plain">
+        <thead><tr><th scope="col">Project</th><th scope="col">Responsible</th><th scope="col">Total cost</th><th scope="col">Township share</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          <tr th:each="p : ${unfunded}"><th scope="row"><span th:text="${p.title}"></span><small th:text="${p.note}"></small></th><td th:text="${p.body}"></td><td th:text="${@format.money(p.cost)}"></td><td th:text="${@format.money(p.townshipShare)}"></td><td th:text="${p.score}"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources">Sources and confidence</h2>
+    <table class="plain">
+      <thead><tr><th scope="col">Area</th><th scope="col">Confidence</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr th:each="s : ${r.sectors}"><th scope="row" th:text="${s.title}"></th><td th:text="${#strings.capitalize(s.confidence)}"></td><td th:text="${s.issues.isEmpty()} ? 'No problems found in the data' : ${#strings.listJoin(s.issues, ' ')}"></td></tr></tbody>
+    </table>
+    <p>The 2010 and 2020 population totals match the census. All other data was invented for this prototype. Project scores combine safety, condition, people served and value for cost.</p>
+    <p th:if="${r.removedClaims > 0}" th:text="|${r.removedClaims} figure(s) that did not match the data were removed from the text.|"></p>
+  </section>
+</main>
+
+<aside class="chat" aria-labelledby="chat-title">
+  <h2 id="chat-title">Ask about this plan</h2>
+  <div id="messages" class="messages" role="log" aria-live="polite">
+    <div class="msg" th:each="m : ${messages}" th:classappend="${m.role}" th:text="${m.text}"></div>
+    <div class="suggest" th:if="${messages.isEmpty()}"><button type="button" th:each="s : ${suggestions}" th:text="${s}"></button></div>
+  </div>
+  <form id="ask" th:attr="hx-post=@{/reports/{id}/chat(id=${id})}" hx-target="#messages" hx-swap="beforeend">
+    <label for="question">Your question</label>
+    <textarea id="question" name="question" rows="2" maxlength="2000" required></textarea>
+    <button>Ask</button>
+  </form>
+</aside>
+</div>
+</body>
+</html>

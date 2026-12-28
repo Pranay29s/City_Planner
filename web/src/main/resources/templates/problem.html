@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${title})}"></head>
+<body>
+<header th:replace="~{layout :: top}"></header>
+<main class="home"><h1 th:text="${title}"></h1><p class="lead" th:text="${message}"></p><p><a th:href="@{/}">Go to search</a></p></main>
+</body>
+</html>

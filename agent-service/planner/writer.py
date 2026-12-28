@@ -69,12 +69,12 @@ class TemplateWriter:
                                 f"The township had {get('Students in 2005')} in 2005 and {get('Students in 2025')} in 2025. The forecast expects {get('Students expected in 2035')} in 2035, against {get('School seats')}."),
             "water": lambda: ("Old water mains and repeated flooding are the most urgent problems.",
                               f"Mains laid from 1965 to 1975 now average {get('Yearly breaks in mains from 1965 to 1975, average of 2023')} a year, up from {get('Yearly breaks in mains from 1965 to 1975, average of 2016')}. "
-                              f"The Central zone had {get('Floods in the')} out of {get('Floods since')} since 2005, with damage of {get('Flood damage')}. Overall water use is expected to stay close to today's level."),
+                              f"The Central zone had {get('Floods in the').split()[0]} of the {get('Floods since')} since 2005, with damage of {get('Flood damage')}. Overall water use is expected to stay close to today's level."),
             "roads": lambda: ("Many roads need resurfacing, but drains should be fixed first where they fail.",
                               f"About {get('Roads in poor condition')} of the {get('Roads the township maintains')} the township maintains are in poor condition. Rebuilding them would cost {get('Cost to rebuild')}. "
                               "New surface laid over failing drains would have to be dug up again."),
             "safety": lambda: ("An older population will need more support, but not a larger ambulance fleet.",
-                               f"The number of residents aged 65 and over is expected to go from {get('Residents aged 65 and over in 2025')} to {get('Residents aged 65 and over in 2035')} by 2035. "
+                               f"The number of residents aged 65 and over is expected to go from {get('Residents aged 65 and over in 2025').split()[0]} to {get('Residents aged 65 and over in 2035')} by 2035. "
                                f"Ambulance calls are expected to reach {get('Ambulance calls expected')}, while the current vehicles can handle {get('Calls ')}."),
             "housing": lambda: ("The population stays nearly level, so repair matters more than new building.",
                                 f"The forecast goes from {get('Residents in 2025')} in 2025 to {get('Residents expected')} in 2035. About {get('Empty homes')} of homes are empty, "

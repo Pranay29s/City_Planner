@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('City Planner')}"></head>
+<body>
+<header th:replace="~{layout :: top}"></header>
+<main class="home">
+  <h1>What will your town need in the next 10 years?</h1>
+  <p class="lead">Enter a place to see its population forecast, the infrastructure that will need attention, and what the budget can cover.</p>
+  <form class="search" th:action="@{/search}" method="get" role="search">
+    <label for="q">ZIP code, address, city or township</label>
+    <div class="row">
+      <input id="q" name="q" type="search" th:value="${q}" maxlength="200" placeholder="Chester Township" autocomplete="off" required>
+      <button>Search</button>
+    </div>
+  </form>
+  <p class="problem" role="alert" th:if="${problem}" th:text="${problem}"></p>
+  <section th:if="${matches != null}" aria-live="polite">
+    <th:block th:if="${matches.isEmpty()}">
+      <h2>No match found</h2>
+      <p>This prototype covers Chester Township in Delaware County, Pennsylvania. Try “Chester” or “19013”.</p>
+    </th:block>
+    <th:block th:unless="${matches.isEmpty()}">
+      <h2 th:text="${matches.size() == 1} ? 'Is this the place?' : 'Which place do you mean?'"></h2>
+      <ul class="places">
+        <li th:each="p : ${matches}">
+          <div>
+            <strong th:text="${p.name}"></strong>
+            <span th:text="|${p.county}, ${p.state}|"></span>
+          </div>
+          <form th:if="${p.hasData}" th:action="@{/reports}" method="post">
+            <input type="hidden" name="placeId" th:value="${p.placeId}">
+            <button>Analyze</button>
+          </form>
+          <span class="muted" th:unless="${p.hasData}">No data yet</span>
+        </li>
+      </ul>
+    </th:block>
+  </section>
+</main>
+</body>
+</html>

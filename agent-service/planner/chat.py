@@ -100,7 +100,7 @@ def demo_answer(question: str, tools: list, report: dict) -> str:
         return "The top projects are: " + "; ".join(p["title"] for p in report["priorities"]) + ". Source: project ranking."
     for sector in report["sectors"]:
         if re.search(topics[sector["sector"]], q):
-            return f"{sector['headline']} {sector['explanation']} Source: {', '.join(sorted({f['source'] for f in sector['facts']}))}."
+            return f"{sector['headline']} {sector['explanation']} Source: {', '.join(sorted({name.replace('_', ' ') for f in sector['facts'] for name in f['source'].split(' and ')}))}."
     return "The sample data has no answer to that. You can ask about population, schools, water and flooding, roads, safety, housing, the budget, or what happens if new homes are built."
 
 

@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: planner
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-planner}
+      POSTGRES_DB: planner
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planner -h localhost"]
+      interval: 3s
+      retries: 20
+
+  agent-service:
+    build: agent-service
+    environment:
+      DATABASE_URL: postgresql://planner:${DB_PASSWORD:-planner}@db:5432/planner
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      PLANNER_MODEL: ${PLANNER_MODEL:-claude-opus-5-6}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: web
+    environment:
+      AGENT_URL: http://agent-service:8000
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      agent-service:
+        condition: service_healthy
+
+volumes:
+  db:
